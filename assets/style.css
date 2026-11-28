@@ -230,3 +230,4 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
 .hero:has(.hero-photo)::after {
   background: linear-gradient(180deg, rgba(30,18,10,.25) 0%, rgba(30,18,10,.35) 45%, rgba(30,18,10,.78) 100%);
 }
+.brand-slogan { display: block; font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: .85rem; color: var(--dune-dark); margin-top: 2px; }
