@@ -167,3 +167,71 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     }
   });
 })();
+
+/* ---------- Special offer popup ----------
+   Shows once per visit, a moment after the page opens.
+   To change or switch off the offer, edit or remove this block. */
+(function () {
+  var KEY = "bb-festive-popup-seen";
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  if (location.pathname.indexOf("credits") !== -1) return;
+  var wa = "https://wa.me/264811241908?text=" + encodeURIComponent("Hi, I would like to book the festive season self-drive tour to Sandwich Harbour.");
+  var box = document.createElement("div");
+  box.className = "offer-pop";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-labelledby", "offer-title");
+  box.innerHTML =
+    '<div class="offer-card">' +
+      '<button class="offer-close" type="button" aria-label="Close">&times;</button>' +
+      '<div class="offer-img"><img src="images/cover-sandwich-harbour-4x4.jpg" alt=""><span class="offer-badge">Save up to 20%</span></div>' +
+      '<div class="offer-body">' +
+        '<p class="offer-tag">Festive season special</p>' +
+        '<h2 id="offer-title">Self-drive tours to Sandwich Harbour</h2>' +
+        '<div class="offer-prices">' +
+          '<div><span>Per vehicle</span><strong class="offer-std">N$1,999</strong></div>' +
+          '<div class="offer-best"><span>4 or more vehicles</span><strong>N$1,599</strong><em>per vehicle</em></div>' +
+        '</div>' +
+        '<p class="offer-incl">&#10003; Permits included &nbsp; &#10003; Two-way radios between all vehicles</p>' +
+        '<div class="btn-row" style="margin-top:14px"><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp</a>' +
+        '<button class="btn btn-outline offer-later" type="button">Maybe later</button></div>' +
+      '</div>' +
+    '</div>';
+  function close() {
+    box.classList.remove("open");
+    setTimeout(function () { box.remove(); }, 250);
+    document.removeEventListener("keydown", onKey);
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  }
+  function onKey(e) { if (e.key === "Escape") close(); }
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest(".offer-close") || e.target.closest(".offer-later")) close();
+    if (e.target.closest(".offer-body a")) { try { sessionStorage.setItem(KEY, "1"); } catch (err) {} }
+  });
+  setTimeout(function () {
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add("open"); });
+    document.addEventListener("keydown", onKey);
+    box.querySelector(".offer-close").focus();
+  }, 1500);
+})();
+
+/* ---------- Tours page tabs (Day Tours / Multi-Day) ---------- */
+(function () {
+  var tabs = document.querySelectorAll(".tour-tab");
+  if (!tabs.length) return;
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      show(t.getAttribute("aria-controls"));
+      try { history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); } catch (e) {}
+    });
+  });
+  show(location.hash === "#multi-day" ? "multi-day" : "day-tours");
+})();
