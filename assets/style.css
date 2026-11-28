@@ -356,3 +356,11 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .star-rating input:checked ~ label { color: #e0a82e; }
 .star-rating label:hover { transform: scale(1.12); }
 .star-rating input:focus-visible + label { outline: 2px solid var(--dune); border-radius: 6px; }
+
+/* Slow cinematic drift on the cover photo (stand-in until a video clip is added) */
+.hero-promo .hero-photo { animation: hero-drift 28s ease-in-out infinite alternate; transform-origin: 40% 45%; will-change: transform; }
+@keyframes hero-drift {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.14) translate(-2%, 1%); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-promo .hero-photo { animation: none; } }
