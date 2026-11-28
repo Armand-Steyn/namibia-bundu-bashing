@@ -1,0 +1,143 @@
+/* Namibia Bundu Bashing Tour & Safari cc — small site helpers.
+   No outside services are used. */
+
+/* ---------- Mobile menu ---------- */
+(function () {
+  var btn = document.querySelector(".menu-toggle");
+  var menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  btn.addEventListener("click", function () {
+    var open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+
+/* ---------- Placeholder "photos" ----------
+   These painted desert scenes stand in until real photos arrive.
+   To use a real photo, replace <div class="scene" data-scene="..."></div>
+   with <img class="scene" src="images/your-photo.jpg" alt="..." style="object-fit:cover;width:100%;height:100%">
+*/
+(function () {
+  var scenes = {
+    dunes:
+      '<defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset=".55" stop-color="#f7d9a8"/><stop offset="1" stop-color="#f3c78c"/></linearGradient></defs>' +
+      '<rect width="1200" height="700" fill="url(#sk1)"/>' +
+      '<circle cx="880" cy="250" r="70" fill="#fff1d6" opacity=".9"/>' +
+      '<path d="M0 470 C200 360 340 350 520 430 S860 330 1200 400 V700 H0Z" fill="#d9783a"/>' +
+      '<path d="M0 520 C260 430 420 470 640 540 S1000 470 1200 520 V700 H0Z" fill="#c25a24"/>' +
+      '<path d="M0 600 C300 540 560 600 760 630 S1060 590 1200 610 V700 H0Z" fill="#9c4719"/>',
+    sunset:
+      '<defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c4f"/><stop offset=".45" stop-color="#c8642d"/><stop offset=".8" stop-color="#f4b860"/></linearGradient></defs>' +
+      '<rect width="1200" height="700" fill="url(#sk2)"/>' +
+      '<circle cx="600" cy="470" r="110" fill="#ffd38a" opacity=".95"/>' +
+      '<path d="M0 500 H1200 V700 H0Z" fill="#3b2a1e"/>' +
+      '<g fill="#2a1d14"><rect x="210" y="380" width="10" height="130"/><path d="M110 395 Q215 330 320 395 Q215 375 110 395Z"/>' +
+      '<rect x="930" y="410" width="8" height="100"/><path d="M860 420 Q934 370 1010 420 Q934 405 860 420Z"/></g>',
+    acacia:
+      '<defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3d5"/><stop offset="1" stop-color="#f1e2c2"/></linearGradient></defs>' +
+      '<rect width="1200" height="700" fill="url(#sk3)"/>' +
+      '<path d="M0 430 C300 400 600 440 1200 410 V700 H0Z" fill="#d8b77e"/>' +
+      '<path d="M0 520 C400 480 800 540 1200 500 V700 H0Z" fill="#b88d4f"/>' +
+      '<g fill="#5b6b3a"><rect x="560" y="300" width="16" height="200" fill="#4a3727"/>' +
+      '<ellipse cx="568" cy="290" rx="190" ry="38"/><ellipse cx="500" cy="270" rx="90" ry="22"/><ellipse cx="650" cy="268" rx="100" ry="24"/></g>',
+    camp:
+      '<defs><linearGradient id="sk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#3d3a5c"/></linearGradient></defs>' +
+      '<rect width="1200" height="700" fill="url(#sk4)"/>' +
+      '<g fill="#fff" opacity=".85"><circle cx="120" cy="90" r="2"/><circle cx="300" cy="160" r="1.5"/><circle cx="520" cy="70" r="2"/><circle cx="760" cy="130" r="1.5"/><circle cx="980" cy="60" r="2"/><circle cx="1100" cy="180" r="1.5"/><circle cx="640" cy="200" r="1.2"/><circle cx="420" cy="230" r="1.2"/></g>' +
+      '<path d="M0 480 C300 440 700 470 1200 440 V700 H0Z" fill="#2b2233"/>' +
+      '<path d="M480 520 L600 380 L720 520Z" fill="#c8642d"/><path d="M600 380 L640 520 H560Z" fill="#9c4719"/>' +
+      '<circle cx="820" cy="530" r="26" fill="#f6b26b" opacity=".85"/><circle cx="820" cy="530" r="60" fill="#f6b26b" opacity=".15"/>',
+    road:
+      '<defs><linearGradient id="sk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbcd4"/><stop offset="1" stop-color="#f3dfb8"/></linearGradient></defs>' +
+      '<rect width="1200" height="700" fill="url(#sk5)"/>' +
+      '<path d="M0 360 L300 300 L520 340 L760 280 L1200 350 V420 H0Z" fill="#a9785a" opacity=".7"/>' +
+      '<rect y="400" width="1200" height="300" fill="#d9b27c"/>' +
+      '<path d="M560 400 L640 400 L900 700 L300 700Z" fill="#b98b55"/>' +
+      '<path d="M598 410 L602 410 L612 470 L588 470Z M585 500 L615 500 L630 600 L570 600Z" fill="#f4ead8" opacity=".6"/>'
+  };
+  document.querySelectorAll(".scene[data-scene]").forEach(function (el) {
+    var s = scenes[el.getAttribute("data-scene")];
+    if (!s) return;
+    el.innerHTML = '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + "</svg>";
+  });
+})();
+
+/* ---------- Footer year ---------- */
+document.querySelectorAll("[data-year]").forEach(function (el) {
+  el.textContent = new Date().getFullYear();
+});
+
+/* ---------- Contact form (no server yet) ----------
+   Opens the visitor's email app with the enquiry filled in.
+   Change the address in the form's data-email attribute. */
+(function () {
+  var form = document.querySelector("form.enquiry");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var to = form.getAttribute("data-email");
+    var d = new FormData(form);
+    var body =
+      "Name: " + (d.get("name") || "") + "\n" +
+      "Email: " + (d.get("email") || "") + "\n" +
+      "Phone: " + (d.get("phone") || "") + "\n" +
+      "Interested in: " + (d.get("tour") || "") + "\n" +
+      "Travel dates: " + (d.get("dates") || "") + "\n" +
+      "Group size: " + (d.get("group") || "") + "\n\n" +
+      (d.get("message") || "");
+    window.location.href =
+      "mailto:" + to + "?subject=" + encodeURIComponent("Tour enquiry from " + (d.get("name") || "website")) +
+      "&body=" + encodeURIComponent(body);
+  });
+})();
+
+/* ---------- Listen: read the page aloud ----------
+   Uses the free speech voice built into the visitor's browser.
+   No account, no cost. Hidden automatically if the browser can't speak. */
+(function () {
+  if (!("speechSynthesis" in window)) return;
+  var synth = window.speechSynthesis;
+  var btn = document.createElement("button");
+  btn.className = "listen-btn";
+  btn.type = "button";
+  btn.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="label">Listen to this page</span>';
+  btn.setAttribute("aria-label", "Read this page aloud");
+  document.body.appendChild(btn);
+  var label = btn.querySelector(".label");
+
+  function pageText() {
+    var main = document.querySelector("main");
+    if (!main) return "";
+    var clone = main.cloneNode(true);
+    clone.querySelectorAll(".ph-note, .photo-tag, form, script, [aria-hidden='true']").forEach(function (n) { n.remove(); });
+    var parts = [];
+    clone.querySelectorAll("h1, h2, h3, p, li").forEach(function (n) {
+      var t = n.textContent.replace(/\s+/g, " ").trim();
+      if (t) parts.push(t);
+    });
+    return parts.join(". ").replace(/\.\s*\./g, ".");
+  }
+
+  function pickVoice() {
+    var voices = synth.getVoices();
+    return voices.find(function (v) { return /en[-_](ZA|GB)/i.test(v.lang); }) ||
+           voices.find(function (v) { return /^en/i.test(v.lang); }) || null;
+  }
+
+  function reset() { btn.classList.remove("playing"); label.textContent = "Listen to this page"; btn.setAttribute("aria-label", "Read this page aloud"); }
+
+  btn.addEventListener("click", function () {
+    if (synth.speaking) { synth.cancel(); reset(); return; }
+    var u = new SpeechSynthesisUtterance(pageText());
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = 0.95;
+    u.onend = reset;
+    u.onerror = reset;
+    synth.speak(u);
+    btn.classList.add("playing");
+    label.textContent = "Stop reading";
+    btn.setAttribute("aria-label", "Stop reading aloud");
+  });
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
