@@ -205,3 +205,21 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
   html { scroll-behavior: auto; }
   .listen-btn.playing .dot { animation: none; }
 }
+
+/* ---------- Contact links ---------- */
+.ico { width: 1.05em; height: 1.05em; vertical-align: -.15em; margin-right: .45em; flex: none; }
+.site-footer li a, .contact-list a { text-decoration: none; }
+.site-footer li a:hover, .contact-list a:hover { text-decoration: underline; }
+.contact-list a { font-weight: 600; font-size: 1.05rem; }
+
+/* Floating WhatsApp button (bottom-left; Listen button sits bottom-right) */
+.wa-float {
+  position: fixed; left: 16px; bottom: 16px; z-index: 30;
+  display: flex; align-items: center; gap: 6px;
+  background: #1f8f4e; color: #fff; text-decoration: none; font-weight: 600;
+  padding: 12px 18px; border-radius: 999px;
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.4);
+}
+.wa-float .ico { width: 1.3em; height: 1.3em; margin: 0; }
+.wa-float:hover { filter: brightness(1.08); }
+@media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
