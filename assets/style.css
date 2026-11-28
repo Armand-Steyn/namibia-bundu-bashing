@@ -276,3 +276,33 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
   .areas-track { animation: none; width: auto; overflow-x: auto; }
   .areas-list[aria-hidden="true"] { display: none; }
 }
+
+/* ---------- Area photos in the banner ---------- */
+.area-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Festive season promotion ---------- */
+.promo-bar {
+  display: block; text-align: center; padding: 10px 16px;
+  background: linear-gradient(90deg, #b8860b, #e0b44c, #b8860b); color: #2a1a0c;
+  text-decoration: none; font-size: .95rem; line-height: 1.4;
+}
+.promo-bar:hover .promo-bar-cta { text-decoration: underline; }
+.promo-bar-cta { font-weight: 700; white-space: nowrap; margin-left: 6px; }
+.hero-promo h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 18ch; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.promo-tag {
+  display: inline-block; background: #c0392b; color: #fff; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .1em; font-size: .85rem;
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+}
+.promo-price { font-size: 1.35rem; margin: 0 0 12px; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+.promo-price strong {
+  display: inline-block; font-family: var(--font-head); font-size: clamp(2.4rem, 7vw, 3.6rem);
+  color: #f3d48a; line-height: 1; margin: 0 6px; vertical-align: -.12em;
+}
+.promo-points { list-style: none; padding: 0; margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+.promo-points li {
+  background: rgba(20,12,6,.55); border: 1px solid rgba(255,255,255,.25);
+  padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+}
+.promo-points li::before { content: "\2713"; color: #f3d48a; margin-right: 6px; }
+.hero-promo .hero-photo { object-position: 50% 40%; }
