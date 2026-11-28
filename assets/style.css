@@ -223,3 +223,10 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
 .wa-float .ico { width: 1.3em; height: 1.3em; margin: 0; }
 .wa-float:hover { filter: brightness(1.08); }
 @media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
+
+/* ---------- Real logo and cover photo ---------- */
+.brand-logo-img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.hero:has(.hero-photo)::after {
+  background: linear-gradient(180deg, rgba(30,18,10,.25) 0%, rgba(30,18,10,.35) 45%, rgba(30,18,10,.78) 100%);
+}
