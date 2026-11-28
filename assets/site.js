@@ -141,3 +141,29 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   });
   window.addEventListener("pagehide", function () { synth.cancel(); });
 })();
+
+/* ---------- Ratings and feedback form ----------
+   Sends the review to WhatsApp or email (no server needed). */
+(function () {
+  var form = document.querySelector("form.feedback");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    var via = (e.submitter && e.submitter.value) || "whatsapp";
+    var n = parseInt(d.get("rating") || "0", 10);
+    var stars = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+    var text =
+      "Customer review (" + n + "/5) " + stars + "\n" +
+      "Name: " + (d.get("name") || "") + "\n" +
+      "Trip: " + (d.get("trip") || "") + "\n\n" +
+      (d.get("message") || "");
+    if (via === "email") {
+      window.location.href = "mailto:" + form.getAttribute("data-email") +
+        "?subject=" + encodeURIComponent("Review: " + n + " stars from " + (d.get("name") || "a guest")) +
+        "&body=" + encodeURIComponent(text);
+    } else {
+      window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    }
+  });
+})();
