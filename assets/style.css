@@ -231,3 +231,48 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
   background: linear-gradient(180deg, rgba(30,18,10,.25) 0%, rgba(30,18,10,.35) 45%, rgba(30,18,10,.78) 100%);
 }
 .brand-slogan { display: block; font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: .85rem; color: var(--dune-dark); margin-top: 2px; }
+
+/* ---------- Rolling "areas we tour" banner (under the header) ---------- */
+.areas-banner {
+  position: relative; overflow: hidden; padding: 18px 0 20px;
+  color: var(--white);
+  background:
+    radial-gradient(1.2px 1.2px at 8% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 31% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 57% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 78% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 74%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 95% 12%, #fff 50%, transparent 51%),
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(120,110,160,.35), transparent 70%),
+    linear-gradient(180deg, #1b1a2b 0%, #2a2333 60%, #3b2a1e 100%);
+}
+.areas-title {
+  max-width: var(--max); margin: 0 auto 12px; padding: 0 16px;
+  font-family: var(--font-head); font-style: italic; font-size: .95rem; color: #f3d48a; letter-spacing: .04em;
+}
+.areas-track { display: flex; width: max-content; animation: areas-scroll 60s linear infinite; }
+.areas-banner:hover .areas-track, .areas-banner:focus-within .areas-track { animation-play-state: paused; }
+.areas-list { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0 8px; }
+.area-card {
+  display: block; width: 170px; text-decoration: none; color: var(--white);
+  transition: transform .25s ease;
+}
+.area-card:hover, .area-card:focus-visible { transform: translateY(-4px); }
+.area-img {
+  position: relative; display: block; height: 104px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 22px -10px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.15);
+}
+.area-name { display: block; margin-top: 8px; font-weight: 700; font-size: .95rem; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+@keyframes areas-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 600px) {
+  .area-card { width: 130px; }
+  .area-img { height: 82px; }
+  .areas-track { animation-duration: 45s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .areas-track { animation: none; width: auto; overflow-x: auto; }
+  .areas-list[aria-hidden="true"] { display: none; }
+}
