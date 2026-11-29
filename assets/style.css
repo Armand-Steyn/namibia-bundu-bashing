@@ -61,7 +61,7 @@ p { margin: 0 0 1em; }
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--sand-deep);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--earth); }
 .brand-logo {
   width: 44px; height: 44px; border-radius: 50%;
@@ -70,8 +70,8 @@ p { margin: 0 0 1em; }
   font-size: .6rem; font-weight: 700; color: var(--placeholder); text-align: center; line-height: 1.1;
   flex-shrink: 0;
 }
-.brand-name { font-family: var(--font-head); font-weight: 700; line-height: 1.1; font-size: 1.05rem; }
-.brand-name small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .72rem; color: var(--earth-soft); letter-spacing: .08em; text-transform: uppercase; }
+.brand-name { font-family: var(--font-head); font-weight: 700; line-height: 1.1; font-size: 1.4rem; }
+.brand-name small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .8rem; color: var(--earth-soft); letter-spacing: .08em; text-transform: uppercase; }
 
 .menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .menu a {
@@ -83,7 +83,7 @@ p { margin: 0 0 1em; }
 
 .menu-toggle { display: none; background: none; border: 2px solid var(--earth); border-radius: 8px; padding: 6px 10px; font: inherit; font-weight: 600; color: var(--earth); cursor: pointer; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .menu-toggle { display: block; }
   .menu {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -225,12 +225,12 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
 @media (max-width: 480px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
 
 /* ---------- Real logo and cover photo ---------- */
-.brand-logo-img { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.brand-logo-img { width: 78px; height: 78px; border-radius: 50%; flex: none; }
 .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .hero:has(.hero-photo)::after {
   background: linear-gradient(180deg, rgba(30,18,10,.05) 0%, rgba(30,18,10,.3) 45%, rgba(30,18,10,.78) 100%);
 }
-.brand-slogan { display: block; font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: .85rem; color: var(--dune-dark); margin-top: 2px; }
+.brand-slogan { display: block; font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: 1.02rem; color: var(--dune-dark); margin-top: 3px; }
 
 /* ---------- Rolling "areas we tour" banner (under the header) ---------- */
 .areas-banner {
@@ -444,16 +444,16 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .wx-chip-place { font-weight: 500; font-size: .8rem; color: var(--earth-soft); }
 @media (max-width: 560px) { .wx-chip-place { display: none; } .wx-chip { padding: 6px 9px; margin-right: 6px; } }
 .brand-since { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: .78em; color: var(--earth-soft); letter-spacing: .02em; }
-@media (min-width: 1101px) { .wx-chip-place { display: none; } .brand { flex-shrink: 0; } .brand-name, .sub-toggle { white-space: nowrap; } .menu a, .sub-toggle { padding-left: 12px; padding-right: 12px; } }
+@media (min-width: 1201px) { .wx-chip-place { display: none; } .brand { flex-shrink: 0; } .brand-name, .sub-toggle { white-space: nowrap; } .menu a, .sub-toggle { padding-left: 12px; padding-right: 12px; } }
 @media (max-width: 400px) {
   .nav { gap: 6px; padding-left: 12px; padding-right: 12px; }
   .wx-chip { padding: 5px 7px; margin-right: 0; font-size: .8rem; gap: 3px; flex-shrink: 0; }
-  .brand-logo-img { width: 40px; height: 40px; }
+  .brand-logo-img { width: 50px; height: 50px; }
   .brand { gap: 7px; }
-  .nav .brand-name { font-size: .82rem; white-space: normal; min-width: 0; }
+  .nav .brand-name { font-size: .95rem; white-space: normal; min-width: 0; }
   .nav .brand { min-width: 0; flex: 1 1 auto; }
-  .brand-name small { font-size: .55rem; letter-spacing: .04em; }
-  .brand-slogan { font-size: .7rem; white-space: nowrap; }
+  .brand-name small { font-size: .58rem; letter-spacing: .04em; }
+  .brand-slogan { font-size: .76rem; white-space: nowrap; }
   .menu-toggle { padding: 5px 8px; flex-shrink: 0; }
 }
 
@@ -510,10 +510,10 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 @media (max-width: 560px) {
   .nav { gap: 8px; }
   .brand { gap: 8px; min-width: 0; }
-  .brand-logo-img { width: 46px; height: 46px; }
-  .brand-name { font-size: .92rem; white-space: nowrap; }
-  .brand-name small { font-size: .62rem; }
-  .brand-slogan { font-size: .78rem; }
+  .brand-logo-img { width: 58px; height: 58px; }
+  .brand-name { font-size: 1.08rem; white-space: nowrap; }
+  .brand-name small { font-size: .66rem; }
+  .brand-slogan { font-size: .86rem; }
   .menu-toggle { font-size: 1.3rem; line-height: 1; padding: 6px 10px; }
 }
 
@@ -533,7 +533,7 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .has-sub.open .submenu, .has-sub:hover .submenu, .has-sub:focus-within .submenu { display: block; }
 .has-sub:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
 .submenu a { font-size: .9rem; padding: 8px 12px; border-radius: 8px; }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .sub-toggle { padding: 8px 14px 2px; pointer-events: none; font-weight: 600; }
   .sub-toggle span { display: none; }
   .sub-toggle:hover { background: none; }
