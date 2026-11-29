@@ -103,7 +103,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     var box = form.querySelector(".tour-about");
     form.querySelector("#tour-name").value = tourName;
     box.hidden = false;
-    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE, cruise: CRUISE }[q.get("type")] || sel.value;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE, cruise: CRUISE, camping: "A wild camping trip (1-4 nights)" }[q.get("type")] || sel.value;
     var msg = form.querySelector("#message");
     if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : q.get("type") === "cruise" ? "Hi, I am arriving in Walvis Bay on a cruise ship and would like to ask about " + (tourName === "Cruise shore excursion" ? "a shore excursion" : "the " + tourName) + ". " : "Hi, I have a question about the " + tourName + " tour: ";
   }
@@ -271,7 +271,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   }, 1500);
 })();
 
-/* ---------- Tours page tabs (Day Tours / Multi-Day) ---------- */
+/* ---------- Tours page tabs (Day Tours / Wild Camping / Multi-Day) ---------- */
 (function () {
   var tabs = document.querySelectorAll(".tour-tab");
   if (!tabs.length) return;
@@ -288,24 +288,38 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       try { history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); } catch (e) {}
     });
   });
-  show(location.hash === "#multi-day" ? "multi-day" : "day-tours");
+  function fromHash() {
+    var id = location.hash.slice(1);
+    if (document.querySelector('.tour-tab[aria-controls="' + id + '"]')) { show(id); return true; }
+    return false;
+  }
+  if (!fromHash()) show("day-tours");
+  window.addEventListener("hashchange", function () {
+    if (fromHash()) { var el = document.querySelector(".tour-tabs"); if (el) el.scrollIntoView(); }
+  });
 })();
 
-/* ---------- Tools dropdown in the menu ---------- */
+/* ---------- Dropdowns in the menu (Tours, Tools) ---------- */
 (function () {
-  var li = document.querySelector(".has-sub");
-  if (!li) return;
-  var btn = li.querySelector(".sub-toggle");
-  function set(open) { li.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
-  btn.addEventListener("click", function (e) { e.stopPropagation(); set(!li.classList.contains("open")); });
-  document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
-  li.querySelectorAll(".submenu a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      set(false);
-      var m = document.getElementById("menu"), t = document.querySelector(".menu-toggle");
-      if (m) m.classList.remove("open");
-      if (t) t.setAttribute("aria-expanded", "false");
+  var subs = document.querySelectorAll(".menu .has-sub");
+  subs.forEach(function (li) {
+    var btn = li.querySelector(".sub-toggle");
+    function set(open) { li.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains("open");
+      subs.forEach(function (o) { if (o !== li) { o.classList.remove("open"); o.querySelector(".sub-toggle").setAttribute("aria-expanded", "false"); } });
+      set(open);
+    });
+    document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    li.querySelectorAll(".submenu a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        set(false);
+        var m = document.getElementById("menu"), t = document.querySelector(".menu-toggle");
+        if (m) m.classList.remove("open");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
     });
   });
 })();

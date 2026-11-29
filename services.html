@@ -35,7 +35,15 @@
         <ul class="menu" id="menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html" aria-current="page">Tours &amp; Safaris</a></li>
+          <li class="has-sub has-sub-left">
+            <button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="tours-sub">Tours &amp; Safaris <span aria-hidden="true">&#9662;</span></button>
+            <ul class="submenu" id="tours-sub">
+              <li><a href="services.html#day-tours">Day tours</a></li>
+              <li><a href="services.html#wild-camping">Famous Wild Camping <small>(1-4 Nights)</small></a></li>
+              <li><a href="services.html#multi-day">Multi-day safaris <small>(7-14 days)</small></a></li>
+              <li><a href="services.html#airport-shuttle">Airport shuttle</a></li>
+            </ul>
+          </li>
           <li><a href="cruise.html">Cruise Passengers</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li class="has-sub">
@@ -100,6 +108,7 @@
       <div class="wrap">
         <div class="tour-tabs" role="tablist" aria-label="Tour types">
           <button class="tour-tab" role="tab" id="tab-day" aria-controls="day-tours" aria-selected="true">Day Tours <small>Free pick-up</small></button>
+          <button class="tour-tab" role="tab" id="tab-camp" aria-controls="wild-camping" aria-selected="false">Famous Wild Camping <small>1 to 4 nights</small></button>
           <button class="tour-tab" role="tab" id="tab-multi" aria-controls="multi-day" aria-selected="false">Multi-Day Safaris <small>7 to 14 days</small></button>
         </div>
 
@@ -198,6 +207,49 @@
               <p class="pickup-badge"><span aria-hidden="true">🚐</span> Free pick-up &amp; drop-off in Swakopmund &amp; Walvis Bay</p>
               <details class="tour-more"><summary>More information</summary><dl><dt>Departs</dt><dd>Pick-up from your hotel or home in Swakopmund or Walvis Bay, around 08:00</dd><dt>Back</dt><dd>Back around 17:00</dd><dt>What to expect</dt><dd>We drive north along the coast road past Henties Bay, stopping at shipwrecks, salt pans and lonely beaches along the way.</dd><dt>What you could see</dt><dd>The Zeila shipwreck, salt pans, lichen fields, the Cape Cross seal colony, fishing spots and the wild, empty coastline.</dd><dt>What to bring</dt><dd>A warm jacket (the coast can be cool and misty), sunscreen and your camera.</dd></dl><p class="tour-more-note">Times can change with the tides and the weather. We confirm the exact time when you book.</p></details>
               <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Skeleton%20Coast%3A%20Full%20Day." target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Skeleton%20Coast%3A%20Full%20Day&amp;type=full#enquiry">Ask a question about this tour</a></div>
+            </div>
+          </article>
+          </div>
+        </div>
+
+        <div class="tour-panel" id="wild-camping" role="tabpanel" aria-labelledby="tab-camp" hidden>
+          <div class="section-head">
+            <h2>Famous Wild Camping: 1 to 4 nights</h2>
+            <p>Leave the lodges behind. We take you off the beaten track to camp in some of Namibia&rsquo;s most beautiful wild places, with a campfire, the sounds of the bush and a sky full of stars.</p>
+            <p class="pickup-banner"><span aria-hidden="true">&#9978;</span> Tell us your dates and group size and we will confirm what is included (vehicle, camping gear and meals) and the price.</p>
+          </div>
+          <div class="grid grid-3">
+          <article class="card tour-card">
+            <div class="card-img"><img src="images/slides/spz2.jpg" alt="Spitzkoppe across the desert plains" loading="lazy" width="800" height="500"><span class="time-need">&#9978; 1 to 2 nights</span></div>
+            <div class="card-body">
+              <ul class="meta"><li>1 to 2 nights</li><li>Guided</li><li>Wild camping</li></ul>
+              <h3>Spitzkoppe Wild Camping</h3>
+              <p>Camp among the granite boulders of Spitzkoppe, with sunset over the peaks and one of the clearest night skies in Namibia.</p>
+              <ul class="tour-highlights"><li>Sleep under the stars</li><li>Sunset and sunrise at the Rock Arch</li><li>Campfire dinner in the bush</li></ul>
+              <p class="tour-price"><strong>Ask for price</strong></p>
+              <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Spitzkoppe%20Wild%20Camping%20wild%20camping%20trip." target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Spitzkoppe%20Wild%20Camping&amp;type=camping#enquiry">Ask a question about this tour</a></div>
+            </div>
+          </article>
+          <article class="card tour-card">
+            <div class="card-img"><img src="images/slides/dama2.jpg" alt="Damaraland landscape" loading="lazy" width="800" height="500"><span class="time-need">&#9978; 2 to 3 nights</span></div>
+            <div class="card-body">
+              <ul class="meta"><li>2 to 3 nights</li><li>Guided</li><li>Wild camping</li></ul>
+              <h3>Damaraland &amp; Brandberg Wild Camping</h3>
+              <p>Head into the wide, open landscapes of Damaraland and the Brandberg, far from towns and tar roads.</p>
+              <ul class="tour-highlights"><li>Remote bush camps</li><li>Chance of desert elephants</li><li>Rock art and ancient landscapes</li></ul>
+              <p class="tour-price"><strong>Ask for price</strong></p>
+              <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Damaraland%20%26amp%3B%20Brandberg%20Wild%20Camping%20wild%20camping%20trip." target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Damaraland%20%26amp%3B%20Brandberg%20Wild%20Camping&amp;type=camping#enquiry">Ask a question about this tour</a></div>
+            </div>
+          </article>
+          <article class="card tour-card">
+            <div class="card-img"><img src="images/slides/namibrand.jpg" alt="Oryx in the Namib desert" loading="lazy" width="800" height="500"><span class="time-need">&#9978; 2 to 4 nights</span></div>
+            <div class="card-body">
+              <ul class="meta"><li>2 to 4 nights</li><li>Guided</li><li>Wild camping</li></ul>
+              <h3>Namib Desert Wild Camping</h3>
+              <p>Real bundu bashing: off-road routes through the Namib, wild camps in the desert and total silence at night.</p>
+              <ul class="tour-highlights"><li>Off-road desert routes</li><li>Oryx, springbok and desert wildlife</li><li>Starry skies with no light pollution</li></ul>
+              <p class="tour-price"><strong>Ask for price</strong></p>
+              <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Namib%20Desert%20Wild%20Camping%20wild%20camping%20trip." target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Namib%20Desert%20Wild%20Camping&amp;type=camping#enquiry">Ask a question about this tour</a></div>
             </div>
           </article>
           </div>

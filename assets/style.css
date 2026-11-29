@@ -677,3 +677,10 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .tide-kind { align-self: center; font-weight: 600; font-size: .9rem; }
 .tide-m { grid-column: 1 / -1; font-size: .8rem; color: var(--earth-soft); }
 #tides { scroll-margin-top: 120px; }
+
+/* Tours dropdown */
+.has-sub-left .submenu { right: auto; left: 0; min-width: 250px; }
+.sub-toggle.is-current { background: var(--earth); color: var(--white); }
+.submenu a small { font-size: .78em; color: var(--earth-soft); font-weight: 500; }
+@media (max-width: 1200px) { .sub-toggle.is-current { background: none; color: var(--earth); } }
+.tour-tabs, .tour-panel { scroll-margin-top: 120px; }
