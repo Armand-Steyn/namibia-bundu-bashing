@@ -529,3 +529,14 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
   .submenu a { font-size: .85rem; padding: 5px 14px; color: var(--earth-soft); }
 }
 #tools, #weather, #currency, #reviews, #festive { scroll-margin-top: 96px; }
+
+/* Travel date pickers */
+.date-range { border: 0; padding: 0; margin: 0 0 6px; min-width: 0; }
+.date-row > div { min-width: 0; }
+form.enquiry input[type="date"] { width: 100%; min-width: 0; padding: 10px; font-size: .95rem; }
+.date-range legend { font-weight: 600; font-size: .95rem; margin-bottom: 6px; padding: 0; }
+.date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+form.enquiry .date-row label { font-weight: 500; font-size: .85rem; color: var(--earth-soft); }
+form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
+.date-note { margin: 0 0 16px; font-size: .8rem; }
+@media (max-width: 380px) { .date-row { grid-template-columns: 1fr; } }

@@ -119,13 +119,21 @@
           <input id="phone" name="phone" type="tel" autocomplete="tel">
           <label for="tour">What are you interested in?</label>
           <select id="tour" name="tour">
-            <option>A tour</option>
-            <option>A safari</option>
-            <option>A custom trip</option>
+            <option>A half day guided tour</option>
+            <option>A full day guided tour</option>
+            <option>A 7-14 day guided tour</option>
+            <option>A multi excursion day tour</option>
+            <option>A guided self drive tour</option>
             <option>Not sure yet</option>
           </select>
-          <label for="dates">Travel dates</label>
-          <input id="dates" name="dates" placeholder="e.g. 10 to 20 June">
+          <fieldset class="date-range">
+            <legend>Travel dates</legend>
+            <div class="date-row">
+              <div><label for="date-from">From</label><input id="date-from" name="date_from" type="date"></div>
+              <div><label for="date-to">To</label><input id="date-to" name="date_to" type="date"></div>
+            </div>
+            <p class="form-note date-note">Tap a box to open the calendar. For a day tour, just choose the "From" date.</p>
+          </fieldset>
           <label for="group">Number of people</label>
           <input id="group" name="group" type="number" min="1">
           <label for="message">Message</label>

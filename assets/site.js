@@ -73,6 +73,25 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
 (function () {
   var form = document.querySelector("form.enquiry");
   if (!form) return;
+  function nice(v) {
+    if (!v) return "";
+    try { return new Date(v + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return v; }
+  }
+  function fmtDates(a, b) {
+    if (a && b && b !== a) return nice(a) + " to " + nice(b);
+    return nice(a || b) || "Not chosen yet";
+  }
+  var from = form.querySelector("#date-from"), to = form.querySelector("#date-to");
+  if (from && to) {
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    var iso = today.toISOString().slice(0, 10);
+    from.min = iso; to.min = iso;
+    from.addEventListener("change", function () {
+      to.min = from.value || iso;
+      if (to.value && to.value < from.value) to.value = "";
+    });
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var to = form.getAttribute("data-email");
@@ -82,7 +101,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       "Email: " + (d.get("email") || "") + "\n" +
       "Phone: " + (d.get("phone") || "") + "\n" +
       "Interested in: " + (d.get("tour") || "") + "\n" +
-      "Travel dates: " + (d.get("dates") || "") + "\n" +
+      "Travel dates: " + fmtDates(d.get("date_from"), d.get("date_to")) + "\n" +
       "Group size: " + (d.get("group") || "") + "\n\n" +
       (d.get("message") || "");
     window.location.href =
