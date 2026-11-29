@@ -193,23 +193,6 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
 (function () {
   var form = document.querySelector("form.feedback");
   if (!form) return;
-  /* Pre-fill when a visitor comes from "Ask a question about this tour" */
-  var sel = form.querySelector("#tour"), pickBox = form.querySelector(".pickup-box");
-  var DAY = ["A half day guided tour", "A full day guided tour", "A multi excursion day tour"];
-  var SHUTTLE = "A Walvis Bay Airport shuttle", shBox = form.querySelector(".shuttle-box");
-  var CRUISE = "A cruise ship shore excursion", crBox = form.querySelector(".cruise-box");
-  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; if (shBox) shBox.hidden = sel.value !== SHUTTLE; if (crBox) crBox.hidden = sel.value !== CRUISE; }
-  var q = new URLSearchParams(location.search), tourName = q.get("tour");
-  if (tourName) {
-    var box = form.querySelector(".tour-about");
-    form.querySelector("#tour-name").value = tourName;
-    box.hidden = false;
-    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE, cruise: CRUISE }[q.get("type")] || sel.value;
-    var msg = form.querySelector("#message");
-    if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : q.get("type") === "cruise" ? "Hi, I am arriving in Walvis Bay on a cruise ship and would like to ask about " + (tourName === "Cruise shore excursion" ? "a shore excursion" : "the " + tourName) + ". " : "Hi, I have a question about the " + tourName + " tour: ";
-  }
-  sel.addEventListener("change", pickup);
-  pickup();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = new FormData(form);
@@ -227,6 +210,15 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
         "&body=" + encodeURIComponent(text);
     } else {
       window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    }
+    /* Then invite the guest to post the same review on Google */
+    var ask = form.querySelector(".google-ask");
+    if (ask) {
+      ask.hidden = false;
+      var msg = d.get("message") || "";
+      if (msg && navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(function () { ask.querySelector(".google-copied").hidden = false; }).catch(function () {});
+      }
     }
   });
 })();

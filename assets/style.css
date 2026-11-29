@@ -630,3 +630,8 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .steps li strong { display: block; margin-bottom: 4px; }
 .hero-cruise .hero-photo { object-position: 70% 45%; }
 .card .card-img > img { width: 100%; height: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+.btn-google { background: #fff; color: #3c4043; border-color: #dadce0; display: inline-flex; align-items: center; gap: 8px; }
+.btn-google:hover { background: #f8f9fa; border-color: #c6c9ce; color: #202124; }
+.g-logo { width: 20px; height: 20px; flex-shrink: 0; }
+.google-ask { margin-top: 16px; padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dadce0; }
+.google-ask p { margin: 0 0 10px; }
