@@ -42,6 +42,10 @@
               <li><a href="services.html#wild-camping">Famous Wild Camping <small>(1-4 Nights)</small></a></li>
               <li><a href="services.html#multi-day">Multi-day safaris <small>(7-14 days)</small></a></li>
               <li><a href="cruise.html">Cruise passengers <small>(shore excursions)</small></a></li>
+              <li class="sub2"><a href="cruise.html#package-builder">Private package builder</a></li>
+              <li class="sub2"><a href="cruise.html#half-day">Half day tours</a></li>
+              <li class="sub2"><a href="cruise.html#full-day">Full day tours</a></li>
+              <li class="sub2"><a href="cruise.html#one-and-half-day">1&frac12; day tours</a></li>
               <li><a href="services.html#airport-shuttle">Airport shuttle</a></li>
             </ul>
           </li>
@@ -116,11 +120,59 @@
       </div>
     </section>
 
-    <section class="block tours" id="shore-excursions">
+    <nav class="cruise-jump" aria-label="Cruise tour options">
+      <div class="wrap">
+        <a href="#package-builder">&#128736; Private package builder</a>
+        <a href="#half-day">Half day tours</a>
+        <a href="#full-day">Full day tours</a>
+        <a href="#one-and-half-day">1&frac12; day tours</a>
+      </div>
+    </nav>
+
+    <section class="block" id="package-builder">
+      <div class="wrap grid grid-2" style="align-items:start">
+        <div>
+          <h2>Private package builder</h2>
+          <p>Want a private tour just for your group? Tick the places you would like to see, tell us your ship&rsquo;s times, and we will put together a private package that gets you back on board in good time.</p>
+          <ul class="tour-highlights"><li>Private vehicle and guide for your group only</li><li>Free pick-up and drop-off at Walvis Bay harbour</li><li>Planned around your arrival and all-aboard times</li><li>We reply with a route and a price</li></ul>
+        </div>
+        <form class="enquiry builder" data-email="nambbashing@gmail.com" data-whatsapp="264811241908">
+          <h3 style="margin-top:0">Build your package</h3>
+          <fieldset class="builder-picks">
+            <legend>What would you like to see? (tick as many as you like)</legend>
+            <label><input type="checkbox" name="stop" value="Sandwich Harbour dunes (4x4)"> Sandwich Harbour dunes (4x4)</label>
+            <label><input type="checkbox" name="stop" value="Walvis Bay lagoon, flamingos and pelicans"> Walvis Bay lagoon, flamingos &amp; pelicans</label>
+            <label><input type="checkbox" name="stop" value="Swakopmund town, lunch and shopping"> Swakopmund town, lunch &amp; shopping</label>
+            <label><input type="checkbox" name="stop" value="Desert dunes and dune driving"> Desert dunes &amp; dune driving</label>
+            <label><input type="checkbox" name="stop" value="Skeleton Coast and shipwrecks"> Skeleton Coast &amp; shipwrecks</label>
+            <label><input type="checkbox" name="stop" value="Spitzkoppe"> Spitzkoppe</label>
+            <label><input type="checkbox" name="stop" value="Something else (see message)"> Something else</label>
+          </fieldset>
+          <label for="pb-name">Your name</label>
+          <input id="pb-name" name="name" required autocomplete="name">
+          <label for="pb-email">Email</label>
+          <input id="pb-email" name="email" type="email" autocomplete="email">
+          <label for="pb-ship">Ship name and date in Walvis Bay</label>
+          <input id="pb-ship" name="ship" required placeholder="For example MSC Orchestra, 12 December">
+          <label for="pb-times">Arrival and all-aboard times</label>
+          <input id="pb-times" name="times" placeholder="For example arrive 08:00, all aboard 17:30">
+          <label for="pb-group">Number of people</label>
+          <input id="pb-group" name="group" type="number" min="1">
+          <label for="pb-msg">Anything else? (optional)</label>
+          <textarea id="pb-msg" name="message" rows="3"></textarea>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn btn-wa" type="submit" name="via" value="whatsapp">Send by WhatsApp</button>
+            <button class="btn btn-outline" type="submit" name="via" value="email">Send by email</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="block tours" id="half-day">
       <div class="wrap">
         <div class="section-head">
-          <h2>Shore excursions: one day in port</h2>
-          <p>Each tour shows the minimum time your ship needs to be in port. Tell us your arrival and all-aboard times and we will help you choose.</p>
+          <h2>Half day tours</h2>
+          <p>Short on time in port? These tours fit into a few hours ashore. Each tour shows the minimum time your ship needs to be in port.</p>
         </div>
         <div class="grid grid-3">
           <article class="card tour-card">
@@ -135,6 +187,18 @@
               <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20am%20arriving%20in%20Walvis%20Bay%20on%20a%20cruise%20ship%20and%20would%20like%20to%20book%3A%20Sandwich%20Harbour%204x4%3A%20Shore%20Excursion.%20Ship%20name%20and%20date%3A%20" target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Sandwich%20Harbour%204x4%3A%20Shore%20Excursion&amp;type=cruise#enquiry">Ask a question about this tour</a></div>
             </div>
           </article>
+        </div>
+        <p class="form-note" style="margin-top:14px">More half day options can be arranged. Ask us, or use the private package builder above.</p>
+      </div>
+    </section>
+
+    <section class="block tours" id="full-day">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Full day tours</h2>
+          <p>Make the most of a full day in Walvis Bay, including our combo packages with two highlights in one day.</p>
+        </div>
+        <div class="grid grid-3">
           <article class="card tour-card">
             <div class="card-img"><img src="images/tours/sandwich-full-day.jpg" alt="Sandwich Harbour lagoon and dunes" loading="lazy" width="800" height="500"><span class="time-need">&#9201; Needs at least 9 hours in port</span></div>
             <div class="card-body">
@@ -159,21 +223,10 @@
               <div class="tour-actions"><a class="btn" href="https://wa.me/264811241908?text=Hi%2C%20I%20am%20arriving%20in%20Walvis%20Bay%20on%20a%20cruise%20ship%20and%20would%20like%20to%20book%3A%20Spitzkoppe%20from%20the%20Port.%20Ship%20name%20and%20date%3A%20" target="_blank" rel="noopener">Book on WhatsApp</a><a class="tour-link" href="contact.html?tour=Spitzkoppe%20from%20the%20Port&amp;type=cruise#enquiry">Ask a question about this tour</a></div>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block tours" id="combos">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Combo packages</h2>
-          <p>Two highlights in one day, set up specially for cruise passengers.</p>
-        </div>
-        <div class="grid grid-3">
           <article class="card tour-card">
             <div class="card-img"><img src="images/tours/sandwich-sundowner.jpg" alt="Dunes near Walvis Bay" loading="lazy" width="800" height="500"><span class="time-need">&#9201; Needs at least 8 hours in port</span></div>
             <div class="card-body">
-              <ul class="meta"><li>Combo</li><li>Guided</li><li>Harbour pick-up</li></ul>
+              <ul class="meta"><li>Full day</li><li>Combo</li><li>Guided</li><li>Harbour pick-up</li></ul>
               <h3>Dunes &amp; Swakopmund Combo</h3>
               <p>Sandwich Harbour in the morning, then lunch and free time in the seaside town of Swakopmund before we take you back to the ship.</p>
               <ul class="tour-highlights"><li>Sandwich Harbour dunes and lagoon</li><li>Lunch and shopping in Swakopmund</li><li>One booking, one guide all day</li></ul>
@@ -185,7 +238,7 @@
           <article class="card tour-card">
             <div class="card-img"><img src="images/tours/skeleton-coast.jpg" alt="Shipwreck on the Skeleton Coast" loading="lazy" width="800" height="500"><span class="time-need">&#9201; Needs at least 9 hours in port</span></div>
             <div class="card-body">
-              <ul class="meta"><li>Combo</li><li>Guided</li><li>Harbour pick-up</li></ul>
+              <ul class="meta"><li>Full day</li><li>Combo</li><li>Guided</li><li>Harbour pick-up</li></ul>
               <h3>Coast &amp; Shipwreck Combo</h3>
               <p>Travel north along the coast past Swakopmund to shipwrecks, salt pans and the wild Skeleton Coast beaches.</p>
               <ul class="tour-highlights"><li>Shipwrecks on the beach</li><li>Salt pans and lichen fields</li><li>A stop in Swakopmund on the way back</li></ul>
@@ -198,18 +251,18 @@
       </div>
     </section>
 
-    <section class="block tours" id="overnight">
+    <section class="block tours" id="one-and-half-day">
       <div class="wrap">
         <div class="section-head">
-          <h2>1 to 2 day excursions</h2>
-          <p>Is your ship staying overnight in Walvis Bay? Go further inland and be back before it sails.</p>
+          <h2>1&frac12; day tours</h2>
+          <p>Is your ship staying overnight in Walvis Bay? Go further inland, sleep in the desert and be back before your ship sails.</p>
         </div>
         <div class="grid grid-3">
           <article class="card tour-card">
             <div class="card-img"><img src="images/slides/sossus.jpg" alt="Dune 45 in Sossusvlei" loading="lazy" width="800" height="500"><span class="time-need">&#9201; Needs an overnight stay in port</span></div>
             <div class="card-body">
-              <ul class="meta"><li>2 days</li><li>Guided</li><li>Harbour pick-up</li></ul>
-              <h3>Sossusvlei Overnight</h3>
+              <ul class="meta"><li>1&frac12; days</li><li>Guided</li><li>Harbour pick-up</li></ul>
+              <h3>Sossusvlei: 1&frac12; Days</h3>
               <p>For ships staying overnight in Walvis Bay: see the giant red dunes of Sossusvlei and Deadvlei, and be back the next day.</p>
               <ul class="tour-highlights"><li>Dune 45 and Deadvlei</li><li>Sesriem Canyon</li><li>Overnight at a desert lodge</li></ul>
               <p class="pickup-badge"><span aria-hidden="true">&#128674;</span> Free pick-up &amp; drop-off at Walvis Bay harbour</p>
@@ -220,8 +273,8 @@
           <article class="card tour-card">
             <div class="card-img"><img src="images/slides/dama2.jpg" alt="Damaraland landscape" loading="lazy" width="800" height="500"><span class="time-need">&#9201; Needs an overnight stay in port</span></div>
             <div class="card-body">
-              <ul class="meta"><li>2 days</li><li>Guided</li><li>Harbour pick-up</li></ul>
-              <h3>Spitzkoppe &amp; Damaraland Overnight</h3>
+              <ul class="meta"><li>1&frac12; days</li><li>Guided</li><li>Harbour pick-up</li></ul>
+              <h3>Spitzkoppe &amp; Damaraland: 1&frac12; Days</h3>
               <p>Two days inland: the granite peaks of Spitzkoppe, the rock art of Twyfelfontein and the open plains of Damaraland.</p>
               <ul class="tour-highlights"><li>Spitzkoppe and the Rock Arch</li><li>Twyfelfontein rock engravings</li><li>Chance of desert elephants</li></ul>
               <p class="pickup-badge"><span aria-hidden="true">&#128674;</span> Free pick-up &amp; drop-off at Walvis Bay harbour</p>

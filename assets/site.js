@@ -71,7 +71,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
    Opens the visitor's email app with the enquiry filled in.
    Change the address in the form's data-email attribute. */
 (function () {
-  var form = document.querySelector("form.enquiry");
+  var form = document.querySelector("form.enquiry:not(.builder)");
   if (!form) return;
   function nice(v) {
     if (!v) return "";
@@ -338,5 +338,31 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
         figs[i].classList.add("on");
       }, 5000);
     }, n * 1200);
+  });
+})();
+
+/* ---------- Cruise private package builder ---------- */
+(function () {
+  var form = document.querySelector("form.builder");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form), stops = d.getAll("stop");
+    var body =
+      "Cruise private package request\n\n" +
+      "Name: " + (d.get("name") || "") + "\n" +
+      "Email: " + (d.get("email") || "") + "\n" +
+      "Ship and date: " + (d.get("ship") || "") + "\n" +
+      "Times in port: " + (d.get("times") || "Not given yet") + "\n" +
+      "Group size: " + (d.get("group") || "") + "\n" +
+      "Would like to see:\n" + (stops.length ? stops.map(function (s) { return "- " + s; }).join("\n") : "- Not sure yet") + "\n\n" +
+      (d.get("message") || "");
+    var via = (e.submitter && e.submitter.value) || "whatsapp";
+    if (via === "email") {
+      window.location.href = "mailto:" + form.getAttribute("data-email") + "?subject=" +
+        encodeURIComponent("Cruise private package: " + (d.get("ship") || "")) + "&body=" + encodeURIComponent(body);
+    } else {
+      window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(body), "_blank", "noopener");
+    }
   });
 })();

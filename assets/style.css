@@ -684,3 +684,18 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .submenu a small { font-size: .78em; color: var(--earth-soft); font-weight: 500; }
 @media (max-width: 1080px) { .sub-toggle.is-current { background: none; color: var(--earth); } }
 .tour-tabs, .tour-panel { scroll-margin-top: 120px; }
+
+/* ---------- Cruise options ---------- */
+.submenu .sub2 a { padding: 5px 12px 5px 26px; font-size: .84rem; color: var(--earth-soft); }
+.submenu .sub2 a::before { content: "\2013  "; }
+.cruise-jump { padding: 18px 0 0; }
+.cruise-jump .wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+.cruise-jump a { padding: 9px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--sand-deep); text-decoration: none; color: var(--earth); font-weight: 600; font-size: .92rem; }
+.cruise-jump a:hover { border-color: var(--dune); }
+.cruise-jump a:first-child { background: var(--earth); color: var(--white); border-color: var(--earth); }
+#package-builder, #half-day, #full-day, #one-and-half-day { scroll-margin-top: 110px; }
+.builder-picks { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.builder-picks legend { font-weight: 600; margin-bottom: 8px; }
+form.enquiry .builder-picks label { display: flex; align-items: center; gap: 10px; font-weight: 500; padding: 8px 12px; background: var(--sand); border-radius: 10px; cursor: pointer; margin: 0; }
+form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--acacia); }
+@media (min-width: 1081px) { .sub-toggle.is-current:hover, .has-sub.open .sub-toggle.is-current { background: var(--earth); color: var(--white); } }
