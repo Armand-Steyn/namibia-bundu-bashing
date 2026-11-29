@@ -309,3 +309,20 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     });
   });
 })();
+
+/* ---------- Small photo slideshows (About page values) ---------- */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".mini-slides").forEach(function (box, n) {
+    var figs = box.querySelectorAll("figure");
+    if (figs.length < 2) return;
+    var i = 0;
+    setTimeout(function () {
+      setInterval(function () {
+        figs[i].classList.remove("on");
+        i = (i + 1) % figs.length;
+        figs[i].classList.add("on");
+      }, 5000);
+    }, n * 1200);
+  });
+})();

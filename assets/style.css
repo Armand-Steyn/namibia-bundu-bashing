@@ -652,3 +652,16 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .owner-role { color: var(--acacia); margin-bottom: 4px; }
 .guide-network h3 { margin-top: 0; }
 .guide-network { background: var(--white); padding: 24px; }
+
+/* ---------- About: values with small slideshows ---------- */
+.values-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.value-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 18px rgba(60,40,20,.08); display: flex; flex-direction: column; }
+.mini-slides { position: relative; aspect-ratio: 16/10; background: #2a1a0c; }
+.mini-slides figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease; }
+.mini-slides figure.on { opacity: 1; }
+.mini-slides img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini-slides figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; font-size: .8rem; color: #fff; background: linear-gradient(180deg, transparent, rgba(20,12,6,.8)); }
+.value-body { padding: 18px 20px 20px; }
+.value-body h3 { margin-top: 0; display: flex; align-items: center; gap: 8px; }
+.value-ico { font-size: 1.3rem; }
+.value-body p { font-size: .95rem; }
