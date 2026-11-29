@@ -431,3 +431,4 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .multi-regions li { background: var(--sand-deep); font-weight: 600; }
 .multi-cta { background: var(--sand); border-radius: var(--radius); padding: 22px; }
 .multi-cta p { margin: 0 0 6px; }
+.footer-slogan { font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: 1.15rem; color: #f3d48a; }
