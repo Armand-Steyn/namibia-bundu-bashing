@@ -602,3 +602,17 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .tour-about input { background: var(--sand-deep); font-weight: 600; }
 .shuttle { padding-top: 0; }
 .shuttle-eyebrow { color: var(--acacia); }
+.shuttle-photo { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; display: block; }
+
+/* ---------- Cruise passengers page ---------- */
+.time-need { position: absolute; left: 12px; bottom: 12px; background: rgba(30,18,10,.85); color: #fff; font-size: .8rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.card-img { position: relative; }
+.cruise-perks { padding-bottom: 0; }
+.perk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.perk-list li { background: var(--white); border-radius: var(--radius); padding: 16px; font-size: .88rem; }
+.perk-list li span { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+.perk-list li strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.steps li { counter-increment: s; background: var(--white); border-radius: var(--radius); padding: 18px 18px 18px 60px; position: relative; font-size: .92rem; }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--acacia); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.steps li strong { display: block; margin-bottom: 4px; }

@@ -36,6 +36,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Tours &amp; Safaris</a></li>
+          <li><a href="cruise.html">Cruise Passengers</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
           <li class="has-sub">
             <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="tools-sub">Tools <span aria-hidden="true">&#9662;</span></button>
@@ -128,6 +129,7 @@
             <option>A multi excursion day tour</option>
             <option>A guided self drive tour</option>
             <option>A Walvis Bay Airport shuttle</option>
+            <option>A cruise ship shore excursion</option>
             <option>Not sure yet</option>
           </select>
           <div class="pickup-box" hidden>
@@ -140,6 +142,13 @@
             <input id="flight" name="flight" placeholder="For example FA123, 12 December, landing 14:30">
             <label for="shuttle-to">Where should we take you, or fetch you?</label>
             <input id="shuttle-to" name="shuttle_to" placeholder="Hotel, guesthouse or address in Walvis Bay or Swakopmund">
+          </div>
+          <div class="cruise-box" hidden>
+            <p class="pickup-banner"><span aria-hidden="true">&#128674;</span> <strong>Free pick-up and drop-off</strong> at the Walvis Bay harbour port for cruise passengers.</p>
+            <label for="ship">Ship name and date in Walvis Bay</label>
+            <input id="ship" name="ship" placeholder="For example MSC Orchestra, 12 December">
+            <label for="port-times">Arrival and all-aboard times</label>
+            <input id="port-times" name="port_times" placeholder="For example arrive 08:00, all aboard 17:30">
           </div>
           <fieldset class="date-range">
             <legend>Travel dates</legend>
@@ -175,6 +184,7 @@
           <ul>
             <li><a href="about.html">About us</a></li>
             <li><a href="services.html">Tours &amp; Safaris</a></li>
+          <li><a href="cruise.html">Cruise Passengers</a></li>
             <li><a href="contact.html">Contact &amp; bookings</a></li>
             <li><a href="index.html#reviews">Rate your trip</a></li>
             <li><a href="credits.html">Photo credits</a></li>
