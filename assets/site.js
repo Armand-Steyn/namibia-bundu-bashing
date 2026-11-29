@@ -92,6 +92,21 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       if (to.value && to.value < from.value) to.value = "";
     });
   }
+  /* Pre-fill when a visitor comes from "Ask a question about this tour" */
+  var sel = form.querySelector("#tour"), pickBox = form.querySelector(".pickup-box");
+  var DAY = ["A half day guided tour", "A full day guided tour", "A multi excursion day tour"];
+  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; }
+  var q = new URLSearchParams(location.search), tourName = q.get("tour");
+  if (tourName) {
+    var box = form.querySelector(".tour-about");
+    form.querySelector("#tour-name").value = tourName;
+    box.hidden = false;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour" }[q.get("type")] || sel.value;
+    var msg = form.querySelector("#message");
+    if (!msg.value) msg.value = "Hi, I have a question about the " + tourName + " tour: ";
+  }
+  sel.addEventListener("change", pickup);
+  pickup();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var to = form.getAttribute("data-email");
@@ -100,7 +115,9 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       "Name: " + (d.get("name") || "") + "\n" +
       "Email: " + (d.get("email") || "") + "\n" +
       "Phone: " + (d.get("phone") || "") + "\n" +
+      (d.get("tour_name") ? "Tour: " + d.get("tour_name") + "\n" : "") +
       "Interested in: " + (d.get("tour") || "") + "\n" +
+      (pickBox && !pickBox.hidden ? "Pick-up from: " + (d.get("pickup") || "Not given yet") + "\n" : "") +
       "Travel dates: " + fmtDates(d.get("date_from"), d.get("date_to")) + "\n" +
       "Group size: " + (d.get("group") || "") + "\n\n" +
       (d.get("message") || "");
@@ -172,6 +189,21 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
 (function () {
   var form = document.querySelector("form.feedback");
   if (!form) return;
+  /* Pre-fill when a visitor comes from "Ask a question about this tour" */
+  var sel = form.querySelector("#tour"), pickBox = form.querySelector(".pickup-box");
+  var DAY = ["A half day guided tour", "A full day guided tour", "A multi excursion day tour"];
+  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; }
+  var q = new URLSearchParams(location.search), tourName = q.get("tour");
+  if (tourName) {
+    var box = form.querySelector(".tour-about");
+    form.querySelector("#tour-name").value = tourName;
+    box.hidden = false;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour" }[q.get("type")] || sel.value;
+    var msg = form.querySelector("#message");
+    if (!msg.value) msg.value = "Hi, I have a question about the " + tourName + " tour: ";
+  }
+  sel.addEventListener("change", pickup);
+  pickup();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = new FormData(form);

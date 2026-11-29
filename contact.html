@@ -108,7 +108,7 @@
             <li><strong>Opening hours</strong>Monday to Sunday, 7:00am to 9:00pm</li>
           </ul>
         </div>
-        <form class="enquiry" data-email="nambbashing@gmail.com" data-whatsapp="264811241908">
+        <form class="enquiry" id="enquiry" data-email="nambbashing@gmail.com" data-whatsapp="264811241908">
           <h2 style="font-size:1.5rem">Send an enquiry</h2>
           <label for="name">Your name</label>
           <input id="name" name="name" required autocomplete="name">
@@ -116,6 +116,10 @@
           <input id="email" name="email" type="email" required autocomplete="email">
           <label for="phone">Phone (optional)</label>
           <input id="phone" name="phone" type="tel" autocomplete="tel">
+          <div class="tour-about" hidden>
+            <label for="tour-name">Your question is about</label>
+            <input id="tour-name" name="tour_name" readonly>
+          </div>
           <label for="tour">What are you interested in?</label>
           <select id="tour" name="tour">
             <option>A half day guided tour</option>
@@ -125,6 +129,11 @@
             <option>A guided self drive tour</option>
             <option>Not sure yet</option>
           </select>
+          <div class="pickup-box" hidden>
+            <p class="pickup-banner"><span aria-hidden="true">🚐</span> <strong>Free pick-up and drop-off</strong> on all our guided day tours for guests staying in Swakopmund or Walvis Bay.</p>
+            <label for="pickup">Where are you staying? (for your free pick-up)</label>
+            <input id="pickup" name="pickup" placeholder="Hotel, guesthouse or address in Swakopmund or Walvis Bay">
+          </div>
           <fieldset class="date-range">
             <legend>Travel dates</legend>
             <div class="date-row">
