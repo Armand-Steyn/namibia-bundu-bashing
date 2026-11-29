@@ -645,3 +645,10 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .badge-seal { width: 48px; height: 48px; border-radius: 50%; background: var(--acacia); color: #fff; display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0; }
 .badge-text strong { display: block; }
 .badge-text small { display: block; color: var(--earth-soft); font-size: .82rem; margin-top: 2px; }
+
+/* ---------- About: owner and guide network ---------- */
+.team-grid { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 800px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+.owner-role { color: var(--acacia); margin-bottom: 4px; }
+.guide-network h3 { margin-top: 0; }
+.guide-network { background: var(--white); padding: 24px; }
