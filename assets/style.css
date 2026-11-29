@@ -76,14 +76,14 @@ p { margin: 0 0 1em; }
 .menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .menu a {
   display: block; padding: 8px 14px; border-radius: 999px;
-  text-decoration: none; color: var(--earth); font-weight: 500;
+  text-decoration: none; color: var(--earth); font-weight: 500; white-space: nowrap;
 }
 .menu a:hover { background: var(--sand-deep); }
 .menu a[aria-current="page"] { background: var(--earth); color: var(--white); }
 
 .menu-toggle { display: none; background: none; border: 2px solid var(--earth); border-radius: 8px; padding: 6px 10px; font: inherit; font-weight: 600; color: var(--earth); cursor: pointer; }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .menu-toggle { display: block; }
   .menu {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -443,7 +443,19 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .wx-chip:hover { border-color: var(--dune); }
 .wx-chip-place { font-weight: 500; font-size: .8rem; color: var(--earth-soft); }
 @media (max-width: 560px) { .wx-chip-place { display: none; } .wx-chip { padding: 6px 9px; margin-right: 6px; } }
-@media (max-width: 360px) { .wx-chip { display: none !important; } }
+.brand-since { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: .78em; color: var(--earth-soft); letter-spacing: .02em; }
+@media (min-width: 1101px) { .wx-chip-place { display: none; } .brand { flex-shrink: 0; } .brand-name, .sub-toggle { white-space: nowrap; } .menu a, .sub-toggle { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 400px) {
+  .nav { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  .wx-chip { padding: 5px 7px; margin-right: 0; font-size: .8rem; gap: 3px; flex-shrink: 0; }
+  .brand-logo-img { width: 40px; height: 40px; }
+  .brand { gap: 7px; }
+  .nav .brand-name { font-size: .82rem; white-space: normal; min-width: 0; }
+  .nav .brand { min-width: 0; flex: 1 1 auto; }
+  .brand-name small { font-size: .55rem; letter-spacing: .04em; }
+  .brand-slogan { font-size: .7rem; white-space: nowrap; }
+  .menu-toggle { padding: 5px 8px; flex-shrink: 0; }
+}
 
 /* ---------- Plan your trip tools ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -521,7 +533,7 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
 .has-sub.open .submenu, .has-sub:hover .submenu, .has-sub:focus-within .submenu { display: block; }
 .has-sub:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
 .submenu a { font-size: .9rem; padding: 8px 12px; border-radius: 8px; }
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .sub-toggle { padding: 8px 14px 2px; pointer-events: none; font-weight: 600; }
   .sub-toggle span { display: none; }
   .sub-toggle:hover { background: none; }
