@@ -1,0 +1,139 @@
+/* Weather (Open-Meteo, free, no key) and currency converter (open.er-api.com, free, no key). */
+(function () {
+  var WMO = {
+    0: ["☀️", "Clear sky"], 1: ["🌤️", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
+    45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
+    51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌦️", "Heavy drizzle"],
+    56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
+    61: ["🌧️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"],
+    66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
+    71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["🌨️", "Heavy snow"], 77: ["🌨️", "Snow grains"],
+    80: ["🌦️", "Rain showers"], 81: ["🌧️", "Rain showers"], 82: ["⛈️", "Heavy showers"],
+    85: ["🌨️", "Snow showers"], 86: ["🌨️", "Snow showers"],
+    95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm, hail"], 99: ["⛈️", "Thunderstorm, hail"]
+  };
+  function wmo(c) { return WMO[c] || ["🌡️", "Weather"]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+  function forecast(lat, lon) {
+    return getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4");
+  }
+
+  /* Header chip: current weather in Swakopmund on every page */
+  var chip = document.querySelector(".wx-chip");
+  if (chip) {
+    forecast(-22.6784, 14.5266).then(function (d) {
+      var w = wmo(d.current.weather_code);
+      chip.querySelector(".wx-chip-ico").textContent = w[0];
+      chip.querySelector(".wx-chip-t").textContent = Math.round(d.current.temperature_2m) + "°C";
+      chip.title = w[1] + " in Swakopmund";
+      chip.hidden = false;
+    }).catch(function () {});
+  }
+
+  /* Weather card */
+  var card = document.querySelector(".weather-card");
+  if (card) {
+    var now = card.querySelector(".wx-now"), days = card.querySelector(".wx-days");
+    var form = card.querySelector(".wx-search"), input = card.querySelector("#wx-q"), list = card.querySelector("#wx-results");
+    var dayFmt;
+    try { dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short" }); } catch (e) { dayFmt = null; }
+
+    function show(lat, lon, name) {
+      now.innerHTML = '<p class="wx-loading">Loading weather for ' + esc(name) + "…</p>";
+      days.innerHTML = "";
+      forecast(lat, lon).then(function (d) {
+        var c = d.current, w = wmo(c.weather_code);
+        now.innerHTML =
+          '<div class="wx-main"><span class="wx-ico" aria-hidden="true">' + w[0] + "</span>" +
+          '<div><p class="wx-place">' + esc(name) + "</p>" +
+          '<p class="wx-temp">' + Math.round(c.temperature_2m) + "°C</p>" +
+          '<p class="wx-desc">' + w[1] + "</p></div></div>" +
+          '<ul class="wx-facts"><li>Feels like <strong>' + Math.round(c.apparent_temperature) + "°C</strong></li>" +
+          "<li>Wind <strong>" + Math.round(c.wind_speed_10m) + " km/h</strong></li>" +
+          "<li>Humidity <strong>" + Math.round(c.relative_humidity_2m) + "%</strong></li></ul>";
+        var h = "";
+        for (var i = 0; i < d.daily.time.length; i++) {
+          var dw = wmo(d.daily.weather_code[i]);
+          var label = i === 0 ? "Today" : (dayFmt ? dayFmt.format(new Date(d.daily.time[i] + "T12:00:00")) : d.daily.time[i]);
+          h += '<div class="wx-day"><span>' + label + '</span><span class="wx-day-ico" aria-hidden="true">' + dw[0] +
+            '</span><span title="' + dw[1] + '"><strong>' + Math.round(d.daily.temperature_2m_max[i]) + "°</strong> " +
+            Math.round(d.daily.temperature_2m_min[i]) + "°</span></div>";
+        }
+        days.innerHTML = h;
+      }).catch(function () {
+        now.innerHTML = '<p class="wx-loading">Sorry, the weather could not be loaded right now. Please try again later.</p>';
+      });
+    }
+
+    function hideList() { list.hidden = true; list.innerHTML = ""; }
+    function search(q) {
+      if (!q.trim()) return;
+      list.hidden = false;
+      list.innerHTML = '<li class="wx-hint">Searching…</li>';
+      getJSON("https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=" + encodeURIComponent(q.trim()))
+        .then(function (r) {
+          var res = (r.results || []).slice().sort(function (a, b) { return (b.country_code === "NA") - (a.country_code === "NA"); });
+          if (!res.length) { list.innerHTML = '<li class="wx-hint">No places found. Try another spelling.</li>'; return; }
+          list.innerHTML = res.map(function (p, i) {
+            var sub = [p.admin1, p.country].filter(Boolean).join(", ");
+            return '<li role="option"><button type="button" data-i="' + i + '"><strong>' + esc(p.name) + "</strong> <span>" + esc(sub) + "</span></button></li>";
+          }).join("");
+          list.querySelectorAll("button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var p = res[+b.getAttribute("data-i")];
+              show(p.latitude, p.longitude, p.name + (p.country_code && p.country_code !== "NA" ? ", " + p.country : ""));
+              hideList(); input.value = "";
+            });
+          });
+        })
+        .catch(function () { list.innerHTML = '<li class="wx-hint">Search is not available right now.</li>'; });
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); search(input.value); });
+    document.addEventListener("click", function (e) { if (!form.contains(e.target)) hideList(); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") hideList(); });
+    card.querySelectorAll(".wx-quick button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        card.querySelectorAll(".wx-quick button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        show(b.getAttribute("data-lat"), b.getAttribute("data-lon"), b.getAttribute("data-name"));
+      });
+    });
+    var first = card.querySelector(".wx-quick button");
+    first.classList.add("on");
+    show(first.getAttribute("data-lat"), first.getAttribute("data-lon"), first.getAttribute("data-name"));
+  }
+
+  /* Currency converter */
+  var fx = document.querySelector(".fx-card");
+  if (fx) {
+    var amt = fx.querySelector("#fx-amount"), from = fx.querySelector("#fx-from"), to = fx.querySelector("#fx-to");
+    var out = fx.querySelector(".fx-result"), rates = null, updated = "";
+    function money(v, cur) {
+      try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: cur, maximumFractionDigits: 2 }).format(v); }
+      catch (e) { return cur + " " + v.toFixed(2); }
+    }
+    function calc() {
+      if (!rates) return;
+      var a = parseFloat(amt.value), f = from.value, t = to.value;
+      if (!(a >= 0) || !rates[f] || !rates[t]) { out.innerHTML = '<p class="wx-loading">Enter an amount.</p>'; return; }
+      var rate = rates[t] / rates[f];
+      out.innerHTML =
+        '<p class="fx-from-line">' + money(a, f) + " =</p>" +
+        '<p class="fx-big">≈ ' + money(a * rate, t) + "</p>" +
+        '<p class="fx-rate">1 ' + f + " ≈ " + rate.toFixed(rate < 0.1 ? 4 : 3) + " " + t + (updated ? " · rates from " + esc(updated) : "") + "</p>";
+    }
+    getJSON("https://open.er-api.com/v6/latest/NAD").then(function (d) {
+      if (d.result !== "success") throw new Error("rates");
+      rates = d.rates; rates.NAD = 1;
+      try { updated = new Date(d.time_last_update_unix * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) {}
+      calc();
+    }).catch(function () {
+      out.innerHTML = '<p class="wx-loading">Sorry, exchange rates could not be loaded right now. Please try again later.</p>';
+    });
+    [amt, from, to].forEach(function (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); });
+    fx.querySelector(".fx-swap").addEventListener("click", function () { var v = from.value; from.value = to.value; to.value = v; calc(); });
+  }
+})();

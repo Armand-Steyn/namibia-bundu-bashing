@@ -30,7 +30,8 @@
           <img class="brand-logo-img" src="images/logo-header.png" alt="Namibia Bundu Bashing logo" width="56" height="56">
           <span class="brand-name">Namibia Bundu Bashing<small>Tour &amp; Safari cc</small><em class="brand-slogan">Adventure Driven</em></span>
         </a>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+        <a class="wx-chip" href="index.html#weather" aria-label="Current weather in Swakopmund" hidden><span class="wx-chip-ico" aria-hidden="true"></span><span class="wx-chip-t"></span><span class="wx-chip-place">Swakopmund</span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">&#9776;</button>
         <ul class="menu" id="menu">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -172,6 +173,51 @@
         </div>
       </div>
     </section>
+    <section class="block tools" id="tools">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Plan your trip</h2>
+          <p>Check the weather anywhere in Namibia and get a rough idea of prices in your own currency.</p>
+        </div>
+        <div class="grid grid-2" style="align-items:start">
+          <div class="tool-card weather-card" id="weather">
+            <h3>&#9728;&#65039; Weather now</h3>
+            <form class="wx-search" autocomplete="off">
+              <label for="wx-q" class="sr-only">Search a town or area</label>
+              <input id="wx-q" type="search" placeholder="Search a town or area, e.g. Sossusvlei" aria-autocomplete="list" aria-controls="wx-results">
+              <button class="btn" type="submit">Search</button>
+              <ul id="wx-results" class="wx-results" role="listbox" hidden></ul>
+            </form>
+            <div class="wx-quick" aria-label="Popular places">
+              <button type="button" data-lat="-22.6784" data-lon="14.5266" data-name="Swakopmund">Swakopmund</button>
+              <button type="button" data-lat="-22.9576" data-lon="14.5053" data-name="Walvis Bay">Walvis Bay</button>
+              <button type="button" data-lat="-24.7275" data-lon="15.2952" data-name="Sossusvlei">Sossusvlei</button>
+              <button type="button" data-lat="-18.8556" data-lon="16.3293" data-name="Etosha (Okaukuejo)">Etosha</button>
+              <button type="button" data-lat="-22.5594" data-lon="17.0832" data-name="Windhoek">Windhoek</button>
+            </div>
+            <div class="wx-now" aria-live="polite"><p class="wx-loading">Loading weather…</p></div>
+            <div class="wx-days"></div>
+            <p class="tool-note">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Conditions can change quickly in the desert.</p>
+          </div>
+
+          <div class="tool-card fx-card" id="currency">
+            <h3>&#128177; Currency converter</h3>
+            <form class="fx-form" onsubmit="return false">
+              <label for="fx-amount">Amount</label>
+              <input id="fx-amount" type="number" inputmode="decimal" min="0" step="any" value="1599">
+              <div class="fx-row">
+                <div><label for="fx-from">From</label><select id="fx-from"><option value="NAD" selected>NAD – Namibian dollar</option><option value="ZAR">ZAR – South African rand</option><option value="USD">USD – US dollar</option><option value="EUR">EUR – Euro</option><option value="GBP">GBP – British pound</option><option value="CHF">CHF – Swiss franc</option><option value="AUD">AUD – Australian dollar</option><option value="CAD">CAD – Canadian dollar</option><option value="BWP">BWP – Botswana pula</option><option value="CNY">CNY – Chinese yuan</option><option value="JPY">JPY – Japanese yen</option><option value="INR">INR – Indian rupee</option><option value="AED">AED – UAE dirham</option></select></div>
+                <button type="button" class="fx-swap" aria-label="Swap currencies" title="Swap">&#8646;</button>
+                <div><label for="fx-to">To</label><select id="fx-to"><option value="NAD">NAD – Namibian dollar</option><option value="ZAR">ZAR – South African rand</option><option value="USD" selected>USD – US dollar</option><option value="EUR">EUR – Euro</option><option value="GBP">GBP – British pound</option><option value="CHF">CHF – Swiss franc</option><option value="AUD">AUD – Australian dollar</option><option value="CAD">CAD – Canadian dollar</option><option value="BWP">BWP – Botswana pula</option><option value="CNY">CNY – Chinese yuan</option><option value="JPY">JPY – Japanese yen</option><option value="INR">INR – Indian rupee</option><option value="AED">AED – UAE dirham</option></select></div>
+              </div>
+            </form>
+            <div class="fx-result" aria-live="polite"><p class="wx-loading">Loading exchange rates…</p></div>
+            <p class="fx-disclaimer"><strong>Please note:</strong> this converter only gives an indication. Rates are an estimate and exclude the handling fees and commission of any bureau de change or bank. The amount you actually pay or receive may differ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block reviews" id="reviews">
       <div class="wrap grid grid-2" style="align-items:start">
         <div>
@@ -244,5 +290,6 @@
 
   <a class="wa-float" href="https://wa.me/264811241908" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.19-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.65c1.53.66 2.13.72 2.9.6a2.5 2.5 0 0 0 1.63-1.15 2 2 0 0 0 .14-1.15c-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
   <script src="assets/site.js"></script>
+  <script src="assets/tools.js"></script>
 </body>
 </html>
