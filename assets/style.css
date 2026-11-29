@@ -628,3 +628,4 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .steps li { counter-increment: s; background: var(--white); border-radius: var(--radius); padding: 18px 18px 18px 60px; position: relative; font-size: .92rem; }
 .steps li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--acacia); color: #fff; display: grid; place-items: center; font-weight: 700; }
 .steps li strong { display: block; margin-bottom: 4px; }
+.hero-cruise .hero-photo { object-position: 70% 45%; }
