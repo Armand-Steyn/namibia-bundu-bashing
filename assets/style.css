@@ -504,3 +504,28 @@ form.feedback .star-rating label { font-size: 2.4rem; line-height: 1; color: #d9
   .brand-slogan { font-size: .78rem; }
   .menu-toggle { font-size: 1.3rem; line-height: 1; padding: 6px 10px; }
 }
+
+/* ---------- Tools dropdown ---------- */
+.has-sub { position: relative; }
+.sub-toggle {
+  display: block; padding: 8px 14px; border-radius: 999px; border: 0; background: none;
+  font: inherit; font-weight: 500; color: var(--earth); cursor: pointer;
+}
+.sub-toggle:hover, .has-sub.open .sub-toggle { background: var(--sand-deep); }
+.sub-toggle span { font-size: .75em; }
+.submenu {
+  display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; z-index: 30;
+  list-style: none; margin: 0; padding: 6px; background: var(--white);
+  border: 1px solid var(--sand-deep); border-radius: 12px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.35);
+}
+.has-sub.open .submenu, .has-sub:hover .submenu, .has-sub:focus-within .submenu { display: block; }
+.has-sub:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+.submenu a { font-size: .9rem; padding: 8px 12px; border-radius: 8px; }
+@media (max-width: 760px) {
+  .sub-toggle { padding: 8px 14px 2px; pointer-events: none; font-weight: 600; }
+  .sub-toggle span { display: none; }
+  .sub-toggle:hover { background: none; }
+  .submenu { display: block; position: static; box-shadow: none; border: 0; background: none; padding: 0 0 0 14px; min-width: 0; }
+  .submenu a { font-size: .85rem; padding: 5px 14px; color: var(--earth-soft); }
+}
+#tools, #weather, #currency, #reviews, #festive { scroll-margin-top: 96px; }

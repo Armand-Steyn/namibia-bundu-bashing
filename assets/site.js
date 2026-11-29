@@ -235,3 +235,22 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   });
   show(location.hash === "#multi-day" ? "multi-day" : "day-tours");
 })();
+
+/* ---------- Tools dropdown in the menu ---------- */
+(function () {
+  var li = document.querySelector(".has-sub");
+  if (!li) return;
+  var btn = li.querySelector(".sub-toggle");
+  function set(open) { li.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); set(!li.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  li.querySelectorAll(".submenu a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      set(false);
+      var m = document.getElementById("menu"), t = document.querySelector(".menu-toggle");
+      if (m) m.classList.remove("open");
+      if (t) t.setAttribute("aria-expanded", "false");
+    });
+  });
+})();
