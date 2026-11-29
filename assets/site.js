@@ -95,15 +95,16 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   /* Pre-fill when a visitor comes from "Ask a question about this tour" */
   var sel = form.querySelector("#tour"), pickBox = form.querySelector(".pickup-box");
   var DAY = ["A half day guided tour", "A full day guided tour", "A multi excursion day tour"];
-  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; }
+  var SHUTTLE = "A Walvis Bay Airport shuttle", shBox = form.querySelector(".shuttle-box");
+  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; if (shBox) shBox.hidden = sel.value !== SHUTTLE; }
   var q = new URLSearchParams(location.search), tourName = q.get("tour");
   if (tourName) {
     var box = form.querySelector(".tour-about");
     form.querySelector("#tour-name").value = tourName;
     box.hidden = false;
-    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour" }[q.get("type")] || sel.value;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE }[q.get("type")] || sel.value;
     var msg = form.querySelector("#message");
-    if (!msg.value) msg.value = "Hi, I have a question about the " + tourName + " tour: ";
+    if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : "Hi, I have a question about the " + tourName + " tour: ";
   }
   sel.addEventListener("change", pickup);
   pickup();
@@ -118,6 +119,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       (d.get("tour_name") ? "Tour: " + d.get("tour_name") + "\n" : "") +
       "Interested in: " + (d.get("tour") || "") + "\n" +
       (pickBox && !pickBox.hidden ? "Pick-up from: " + (d.get("pickup") || "Not given yet") + "\n" : "") +
+      (shBox && !shBox.hidden ? "Flight: " + (d.get("flight") || "Not given yet") + "\nTo or from: " + (d.get("shuttle_to") || "Not given yet") + "\n" : "") +
       "Travel dates: " + fmtDates(d.get("date_from"), d.get("date_to")) + "\n" +
       "Group size: " + (d.get("group") || "") + "\n\n" +
       (d.get("message") || "");
@@ -192,15 +194,16 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   /* Pre-fill when a visitor comes from "Ask a question about this tour" */
   var sel = form.querySelector("#tour"), pickBox = form.querySelector(".pickup-box");
   var DAY = ["A half day guided tour", "A full day guided tour", "A multi excursion day tour"];
-  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; }
+  var SHUTTLE = "A Walvis Bay Airport shuttle", shBox = form.querySelector(".shuttle-box");
+  function pickup() { if (pickBox) pickBox.hidden = DAY.indexOf(sel.value) < 0; if (shBox) shBox.hidden = sel.value !== SHUTTLE; }
   var q = new URLSearchParams(location.search), tourName = q.get("tour");
   if (tourName) {
     var box = form.querySelector(".tour-about");
     form.querySelector("#tour-name").value = tourName;
     box.hidden = false;
-    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour" }[q.get("type")] || sel.value;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE }[q.get("type")] || sel.value;
     var msg = form.querySelector("#message");
-    if (!msg.value) msg.value = "Hi, I have a question about the " + tourName + " tour: ";
+    if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : "Hi, I have a question about the " + tourName + " tour: ";
   }
   sel.addEventListener("change", pickup);
   pickup();

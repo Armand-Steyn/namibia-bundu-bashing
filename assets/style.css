@@ -600,3 +600,5 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .tour-more dd { margin: 2px 0 0; }
 .tour-more-note { margin: 6px 14px 12px; font-size: .8rem; opacity: .75; }
 .tour-about input { background: var(--sand-deep); font-weight: 600; }
+.shuttle { padding-top: 0; }
+.shuttle-eyebrow { color: var(--acacia); }
