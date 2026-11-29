@@ -109,7 +109,7 @@
             <li><strong>Opening hours</strong>Monday to Sunday, 7:00am to 9:00pm</li>
           </ul>
         </div>
-        <form class="enquiry" data-email="nambbashing@gmail.com">
+        <form class="enquiry" data-email="nambbashing@gmail.com" data-whatsapp="264811241908">
           <h2 style="font-size:1.5rem">Send an enquiry</h2>
           <label for="name">Your name</label>
           <input id="name" name="name" required autocomplete="name">
@@ -138,8 +138,11 @@
           <input id="group" name="group" type="number" min="1">
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5"></textarea>
-          <button class="btn" type="submit">Send enquiry</button>
-          <p class="form-note" style="margin-top:12px">This opens your email app with your message ready to send.</p>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn btn-wa" type="submit" name="via" value="whatsapp">Send by WhatsApp</button>
+            <button class="btn btn-outline" type="submit" name="via" value="email">Send by email</button>
+          </div>
+          <p class="form-note" style="margin-top:12px">This opens WhatsApp (+264 81 124 1908) or your email app with your enquiry ready to send. Just press send.</p>
         </form>
       </div>
     </section>

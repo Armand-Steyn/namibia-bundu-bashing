@@ -104,6 +104,12 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       "Travel dates: " + fmtDates(d.get("date_from"), d.get("date_to")) + "\n" +
       "Group size: " + (d.get("group") || "") + "\n\n" +
       (d.get("message") || "");
+    var via = (e.submitter && e.submitter.value) || "email";
+    if (via === "whatsapp") {
+      window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" +
+        encodeURIComponent("Tour enquiry from the website\n\n" + body), "_blank", "noopener");
+      return;
+    }
     window.location.href =
       "mailto:" + to + "?subject=" + encodeURIComponent("Tour enquiry from " + (d.get("name") || "website")) +
       "&body=" + encodeURIComponent(body);
