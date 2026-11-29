@@ -103,9 +103,9 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     var box = form.querySelector(".tour-about");
     form.querySelector("#tour-name").value = tourName;
     box.hidden = false;
-    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE, cruise: CRUISE, camping: "A wild camping trip (1-4 nights)" }[q.get("type")] || sel.value;
+    sel.value = { half: DAY[0], full: DAY[1], self: "A guided self drive tour", shuttle: SHUTTLE, cruise: CRUISE, camping: "A wild camping trip (1-4 nights)", activity: "An activity (kayaking, catamaran, quad biking and more)" }[q.get("type")] || sel.value;
     var msg = form.querySelector("#message");
-    if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : q.get("type") === "cruise" ? "Hi, I am arriving in Walvis Bay on a cruise ship and would like to ask about " + (tourName === "Cruise shore excursion" ? "a shore excursion" : "the " + tourName) + ". " : "Hi, I have a question about the " + tourName + " tour: ";
+    if (!msg.value) msg.value = q.get("type") === "shuttle" ? "Hi, I would like to book the airport shuttle. " : q.get("type") === "cruise" ? "Hi, I am arriving in Walvis Bay on a cruise ship and would like to ask about " + (tourName === "Cruise shore excursion" ? "a shore excursion" : "the " + tourName) + ". " : (q.get("type") === "activity" ? "Hi, I have a question about " + tourName + ": " : "Hi, I have a question about the " + tourName + " tour: ");
   }
   sel.addEventListener("change", pickup);
   pickup();
