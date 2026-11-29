@@ -106,6 +106,38 @@
     show(first.getAttribute("data-lat"), first.getAttribute("data-lon"), first.getAttribute("data-name"));
   }
 
+  /* Tide times for Walvis Bay (Open-Meteo Marine, free, no key) */
+  var tide = document.querySelector(".tide-card .tide-list");
+  if (tide) {
+    getJSON("https://marine-api.open-meteo.com/v1/marine?latitude=-22.95&longitude=14.47&hourly=sea_level_height_msl&timezone=auto&forecast_days=3")
+      .then(function (d) {
+        var t = d.hourly.time, h = d.hourly.sea_level_height_msl, ev = [];
+        for (var i = 1; i < h.length - 1; i++) {
+          if (h[i] == null || h[i - 1] == null || h[i + 1] == null) continue;
+          var hi = h[i] >= h[i - 1] && h[i] > h[i + 1], lo = h[i] <= h[i - 1] && h[i] < h[i + 1];
+          if (!hi && !lo) continue;
+          /* fit a curve through 3 hours to find the minute of the turn */
+          var den = h[i - 1] - 2 * h[i] + h[i + 1], off = den ? 0.5 * (h[i - 1] - h[i + 1]) / den : 0;
+          var when = new Date(t[i] + ":00"); when.setMinutes(when.getMinutes() + Math.round(off * 60));
+          ev.push({ hi: hi, when: when, m: h[i] - 0.25 * (h[i - 1] - h[i + 1]) * off });
+        }
+        var now = new Date(), next = ev.filter(function (e) { return e.when > new Date(now.getTime() - 3 * 3600e3); }).slice(0, 4);
+        if (!next.length) throw new Error("none");
+        var day = function (x) { var a = new Date(x); a.setHours(0, 0, 0, 0); var b = new Date(); b.setHours(0, 0, 0, 0);
+          var n = Math.round((a - b) / 864e5); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
+        var two = function (n) { return (n < 10 ? "0" : "") + n; };
+        tide.innerHTML = '<ul class="tide-rows">' + next.map(function (e) {
+          return '<li class="' + (e.hi ? "tide-hi" : "tide-lo") + '"><span class="tide-day">' + day(e.when) + "</span>" +
+            '<span class="tide-time">' + two(e.when.getHours()) + ":" + two(e.when.getMinutes()) + "</span>" +
+            '<span class="tide-kind">' + (e.hi ? "&#9650; High tide" : "&#9660; Low tide") + "</span>" +
+            '<span class="tide-m">' + (e.m >= 0 ? "+" : "") + e.m.toFixed(2) + " m</span></li>";
+        }).join("") + "</ul>";
+      })
+      .catch(function () {
+        tide.innerHTML = '<p class="wx-loading">Tide times could not be loaded here right now. Please use the full tide tables below.</p>';
+      });
+  }
+
   /* Currency converter */
   var fx = document.querySelector(".fx-card");
   if (fx) {
