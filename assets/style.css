@@ -635,3 +635,13 @@ form.enquiry input[type="date"] { min-height: 48px; margin-bottom: 8px; }
 .g-logo { width: 20px; height: 20px; flex-shrink: 0; }
 .google-ask { margin-top: 16px; padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dadce0; }
 .google-ask p { margin: 0 0 10px; }
+
+/* ---------- Accreditation badges ---------- */
+.badges[hidden] { display: none; }
+.badge-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.badge-list a, .badge-list div { display: flex; align-items: center; gap: 14px; height: 100%; padding: 16px; background: var(--white); border: 1px solid var(--sand-deep); border-radius: var(--radius); color: var(--earth); text-decoration: none; }
+.badge-list a:hover { border-color: var(--dune); }
+.badge-list img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+.badge-seal { width: 48px; height: 48px; border-radius: 50%; background: var(--acacia); color: #fff; display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0; }
+.badge-text strong { display: block; }
+.badge-text small { display: block; color: var(--earth-soft); font-size: .82rem; margin-top: 2px; }
