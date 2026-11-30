@@ -290,12 +290,16 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   });
   function fromHash() {
     var id = location.hash.slice(1);
+    if (!id) return false;
     if (document.querySelector('.tour-tab[aria-controls="' + id + '"]')) { show(id); return true; }
+    var el = document.getElementById(id), panel = el && el.closest(".tour-panel");
+    if (panel) { show(panel.id); setTimeout(function () { el.scrollIntoView(); }, 30); return true; }
     return false;
   }
   if (!fromHash()) show("day-tours");
   window.addEventListener("hashchange", function () {
-    if (fromHash()) { var el = document.querySelector(".tour-tabs"); if (el) el.scrollIntoView(); }
+    var id = location.hash.slice(1);
+    if (fromHash() && document.querySelector('.tour-tab[aria-controls="' + id + '"]')) { var el = document.querySelector(".tour-tabs"); if (el) el.scrollIntoView(); }
   });
 })();
 
