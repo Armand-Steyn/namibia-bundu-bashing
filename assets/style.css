@@ -742,12 +742,22 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 }
 
 /* ---------- Currency selector ---------- */
-.cur-pick { display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(60,40,20,.2); border-radius: 999px; padding: 4px 8px; margin-right: 8px; background: #fffaf2; font-size: .85rem; flex-shrink: 0; cursor: pointer; }
-.cur-pick:hover { border-color: var(--dune); }
-.cur-pick select { border: 0; background: transparent; font: inherit; font-weight: 700; color: inherit; padding: 0 2px; cursor: pointer; }
-.cur-pick select:focus { outline: none; }
-.cur-pick:focus-within { outline: 2px solid var(--dune); outline-offset: 2px; }
-.cur-ico { font-size: .95rem; }
+.cur-pick { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin-right: 8px; flex-shrink: 0; }
+.cur-label { font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--earth-soft); line-height: 1; margin-bottom: 3px; }
+.cur-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(60,40,20,.25); border-radius: 999px; padding: 4px 10px 4px 8px; background: #fffaf2; font: inherit; font-size: .85rem; color: var(--earth); cursor: pointer; }
+.cur-btn:hover, .cur-btn[aria-expanded="true"] { border-color: var(--dune); }
+.cur-btn:focus-visible { outline: 2px solid var(--dune); outline-offset: 2px; }
+.cur-flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); object-fit: cover; flex-shrink: 0; }
+.cur-caret { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); margin-left: 2px; }
+.cur-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; list-style: none; margin: 0; padding: 6px; min-width: 220px; max-height: 70vh; overflow: auto; background: #fffaf2; border: 1px solid rgba(60,40,20,.2); border-radius: 12px; box-shadow: 0 12px 30px rgba(40,25,10,.25); }
+.cur-list[hidden] { display: none; }
+.cur-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: .9rem; color: var(--earth); }
+.cur-list li b { min-width: 2.6em; }
+.cur-list li span { color: var(--earth-soft); font-size: .82rem; }
+.cur-list li:hover, .cur-list li:focus { background: var(--sand); outline: none; }
+.cur-list li[aria-selected="true"] { background: var(--earth); color: #fff; }
+.cur-list li[aria-selected="true"] span { color: #e8dcc6; }
+@media (max-width: 560px) { .cur-pick { margin-right: 6px; } .cur-btn { padding: 4px 8px 4px 6px; gap: 5px; } .cur-list { right: -60px; } }
 .fx-note { font-size: .78rem; line-height: 1.4; color: var(--earth-soft); margin: 8px 0 0; }
 .fx-note.fx-dark { color: #e8dcc6; opacity: .9; }
 .offer-body .fx-note { margin-top: 10px; }
@@ -770,4 +780,12 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
   .tour-tab { width: 100%; position: relative; padding-right: 44px; }
   .tour-tab::after { content: "\203A"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.8rem; line-height: 1; opacity: .85; }
   .tour-tab[aria-selected="true"]::after { transform: translateY(-50%) rotate(90deg); color: #e0b44c; }
+}
+.cur-list li { white-space: nowrap; }
+@media (max-width: 480px) {
+  .cur-btn { font-size: .78rem; padding: 3px 6px 3px 5px; gap: 4px; }
+  .cur-btn .cur-flag { width: 16px; height: 12px; }
+  .cur-caret { display: none; }
+  .cur-label { font-size: .55rem; letter-spacing: .03em; }
+  .cur-list { right: -70px; min-width: 210px; }
 }

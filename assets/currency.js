@@ -74,27 +74,45 @@
         if (b.classList.contains("price-card")) b.appendChild(p); else b.insertAdjacentElement("afterend", p);
       });
     }
-    document.querySelectorAll(".cur-pick select").forEach(function (s) { s.value = foreign ? cur : "NAD"; });
+    var shown = foreign ? cur : "NAD";
+    document.querySelectorAll(".cur-pick").forEach(function (p) {
+      p.querySelector(".cur-btn").innerHTML = flag(shown) + "<b>" + shown + '</b><span class="cur-caret" aria-hidden="true"></span>';
+      p.querySelectorAll("li").forEach(function (li) { li.setAttribute("aria-selected", li.getAttribute("data-c") === shown ? "true" : "false"); });
+    });
   }
 
   /* The selector, placed in the header next to the weather chip. */
+  var FLAG = { NAD: "na", ZAR: "za", USD: "us", EUR: "eu", GBP: "gb", CHF: "ch", AUD: "au", CAD: "ca", CNY: "cn", JPY: "jp" };
+  function flag(c) { return '<img class="cur-flag" src="images/flags/' + FLAG[c] + '.svg" alt="" width="20" height="15">'; }
+  function choose(c) {
+    cur = c;
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    if (cur !== "NAD" && !rates) { load(true); return; }
+    apply();
+  }
   function addPicker() {
     var nav = document.querySelector(".site-header .nav");
     if (!nav || nav.querySelector(".cur-pick")) return;
-    var lab = document.createElement("label");
-    lab.className = "cur-pick";
-    lab.innerHTML = '<span class="sr-only">Show prices in</span><span class="cur-ico" aria-hidden="true">💱</span><select aria-label="Show prices in currency">' +
-      LIST.map(function (c) { return '<option value="' + c[0] + '">' + c[0] + "</option>"; }).join("") + "</select>";
-    var sel = lab.querySelector("select");
-    LIST.forEach(function (c, i) { sel.options[i].title = c[1]; });
-    sel.addEventListener("change", function () {
-      cur = sel.value;
-      try { localStorage.setItem(KEY, cur); } catch (e) {}
-      if (cur !== "NAD" && !rates) { load(true); return; }
-      apply();
+    var box = document.createElement("div");
+    box.className = "cur-pick";
+    box.innerHTML = '<span class="cur-label" aria-hidden="true">Currency</span>' +
+      '<button type="button" class="cur-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select currency"></button>' +
+      '<ul class="cur-list" role="listbox" aria-label="Select currency" hidden>' +
+      LIST.map(function (c) { return '<li role="option" tabindex="-1" data-c="' + c[0] + '">' + flag(c[0]) + '<b>' + c[0] + '</b><span>' + c[1].replace(/^\S+\s/, "") + "</span></li>"; }).join("") + "</ul>";
+    var btn = box.querySelector(".cur-btn"), list = box.querySelector(".cur-list");
+    function open(on) { list.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); if (on) { var s = list.querySelector('[aria-selected="true"]') || list.firstChild; s.focus(); } }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); open(list.hidden); });
+    list.addEventListener("click", function (e) { var li = e.target.closest("li"); if (!li) return; choose(li.getAttribute("data-c")); open(false); btn.focus(); });
+    list.addEventListener("keydown", function (e) {
+      var li = document.activeElement;
+      if (e.key === "ArrowDown" && li.nextSibling) { e.preventDefault(); li.nextSibling.focus(); }
+      else if (e.key === "ArrowUp" && li.previousSibling) { e.preventDefault(); li.previousSibling.focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); }
+      else if (e.key === "Escape" || e.key === "Tab") { open(false); btn.focus(); }
     });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) open(false); });
     var anchor = nav.querySelector(".wx-chip") || nav.querySelector(".menu-toggle");
-    nav.insertBefore(lab, anchor);
+    nav.insertBefore(box, anchor);
   }
 
   function load(force) {
