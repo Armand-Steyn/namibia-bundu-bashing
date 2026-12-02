@@ -930,3 +930,15 @@ body { top: 0 !important; }
 .reviews-google .review-links { justify-content: center; margin-top: 8px; }
 .reviews-google .stars-static { color: #d9a32a; font-size: 1.6rem; letter-spacing: .15em; margin: 0 0 6px; }
 #google-reviews-widget:empty { display: none; }
+/* Google review: 5 stars as part of the button and menu item */
+.g-stars { display: block; color: #e0a82e; letter-spacing: .12em; line-height: 1; }
+.btn-google .g-txt { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.btn-google .g-stars { font-size: 1.15rem; }
+.btn-google { padding-top: 10px; padding-bottom: 10px; }
+.menu-review a { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.menu-review .g-stars { font-size: .62rem; letter-spacing: .1em; margin-bottom: 1px; }
+@media (max-width: 1080px) { .menu-review a { display: flex; align-items: flex-start; } .menu-review .g-stars { font-size: .8rem; margin-bottom: 3px; } }
+.menu-cams a { white-space: nowrap; }
+#reviews, #tools { scroll-margin-top: calc(var(--hdr-h, 96px) + 12px); }
+@media (min-width: 1441px) and (max-width: 1600px) { .menu a, .menu .sub-toggle { padding-left: 9px; padding-right: 9px; font-size: .95rem; } .nav { gap: 12px; } }
+@media (min-width: 1081px) and (max-width: 1200px) { .menu a, .menu .sub-toggle { padding-left: 6px; padding-right: 6px; font-size: .86rem; } .nav { gap: 8px; } .menu-cams a { white-space: normal; text-align: center; line-height: 1.15; max-width: 7.5em; } }

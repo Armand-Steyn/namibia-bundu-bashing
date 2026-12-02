@@ -351,3 +351,11 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     });
   });
 })();
+
+/* Header height for anchor jumps (so section titles are not hidden under the sticky header). */
+(function () {
+  var h = document.querySelector(".site-header");
+  if (!h) return;
+  function set() { document.documentElement.style.setProperty("--hdr-h", h.offsetHeight + "px"); }
+  set(); window.addEventListener("resize", set);
+})();
