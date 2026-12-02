@@ -15,7 +15,8 @@
   var NOTE = "Payments in foreign currency must be confirmed and will be charged at the exchange rate on the day of payment, plus any additional exchange fees.";
   window.BB_FX_NOTE = NOTE;
   var rates = null, cur = "NAD";
-  try { cur = localStorage.getItem(KEY) || "NAD"; } catch (e) {}
+  /* Every new visit starts in N$. A currency picked during the visit carries over between pages (sessionStorage). */
+  try { localStorage.removeItem(KEY); cur = sessionStorage.getItem(KEY) || "NAD"; } catch (e) {}
 
   function fmt(v, c) {
     try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: c, maximumFractionDigits: 0 }).format(v); }
@@ -88,7 +89,7 @@
   function flag(c) { return '<img class="cur-flag" src="images/flags/' + FLAG[c] + '.svg" alt="" width="20" height="15">'; }
   function choose(c) {
     cur = c;
-    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    try { sessionStorage.setItem(KEY, cur); } catch (e) {}
     if (cur !== "NAD" && cur !== "ZAR" && !rates) { load(true); return; }
     apply();
   }
