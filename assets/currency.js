@@ -2,6 +2,7 @@
    Shows prices in the visitor's chosen currency.
    Namibian Dollar (N$) prices in the HTML stay the master prices.
    Foreign prices = N$ price x today's exchange rate (open.er-api.com) x 1.07 (7% margin).
+   South African rand (ZAR) is pegged 1:1 to N$, so ZAR shows the same amount with no margin.
    To change the margin, edit MARKUP below. */
 (function () {
   var MARKUP = 1.07;
@@ -22,7 +23,7 @@
   }
   function nadFmt(v) { return "N$" + v.toLocaleString("en-GB"); }
   window.BB_FX_LINE = function () {
-    if (cur === "NAD" || !rates) return "";
+    if (cur === "NAD" || cur === "ZAR" || !rates) return "";
     return "\n\nPrices viewed in " + cur + " on the website (approximate).\nNote: " + NOTE;
   };
 
@@ -54,10 +55,11 @@
 
   var BLOCKS = ".price-card, .offer-prices, .tour-price";
   function apply() {
-    var foreign = cur !== "NAD" && rates && rates[cur];
+    var zar = cur === "ZAR";
+    var foreign = !zar && cur !== "NAD" && rates && rates[cur];
     document.querySelectorAll(".bb-price").forEach(function (sp) {
       var nad = +sp.getAttribute("data-nad");
-      sp.textContent = foreign ? "≈ " + fmt(nad * rates[cur] * MARKUP, cur) : nadFmt(nad);
+      sp.textContent = zar ? "R" + nad.toLocaleString("en-GB") : foreign ? "≈ " + fmt(nad * rates[cur] * MARKUP, cur) : nadFmt(nad);
       sp.title = foreign ? "N$" + nad.toLocaleString("en-GB") + " (Namibian dollars)" : "";
       var nx = sp.nextSibling;
       if (nx && nx.nodeType === 1 && nx.tagName === "SMALL" && /^\.\d\d$/.test(nx.textContent.trim())) nx.hidden = !!foreign;
@@ -74,7 +76,7 @@
         if (b.classList.contains("price-card")) b.appendChild(p); else b.insertAdjacentElement("afterend", p);
       });
     }
-    var shown = foreign ? cur : "NAD";
+    var shown = zar ? "ZAR" : foreign ? cur : "NAD";
     document.querySelectorAll(".cur-pick").forEach(function (p) {
       p.querySelector(".cur-btn").innerHTML = flag(shown) + "<b>" + shown + '</b><span class="cur-caret" aria-hidden="true"></span>';
       p.querySelectorAll("li").forEach(function (li) { li.setAttribute("aria-selected", li.getAttribute("data-c") === shown ? "true" : "false"); });
@@ -87,7 +89,7 @@
   function choose(c) {
     cur = c;
     try { localStorage.setItem(KEY, cur); } catch (e) {}
-    if (cur !== "NAD" && !rates) { load(true); return; }
+    if (cur !== "NAD" && cur !== "ZAR" && !rates) { load(true); return; }
     apply();
   }
   function addPicker() {
@@ -151,7 +153,7 @@
 
   addPicker();
   wrap(document.body);
-  if (cur !== "NAD") load(); else { apply(); }
+  if (cur !== "NAD" && cur !== "ZAR") load(); else { apply(); }
   /* The festive popup and other late content. */
   new MutationObserver(function (list) {
     var hit = false;
