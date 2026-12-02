@@ -807,3 +807,11 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 .cruise-jump .ico { --ico-c: currentColor; background-color: currentColor; }
 h3 > .ico:first-child { margin-right: 2px; }
 .perk-list .ico { display: block; margin-bottom: 6px; }
+
+/* Free pick-up box: slow gentle pulse, like the deal ribbon */
+.pickup-badge, .pickup-banner { animation: pickup-glow 2.4s ease-in-out infinite; }
+@keyframes pickup-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91,107,58,0); background-color: #e7f3ea; }
+  50% { box-shadow: 0 0 0 4px rgba(91,107,58,.28); background-color: #d6ebc9; }
+}
+@media (prefers-reduced-motion: reduce) { .pickup-badge, .pickup-banner { animation: none; } }
