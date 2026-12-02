@@ -56,6 +56,32 @@
     });
   }
 
+  /* Desktop: a Language button in the header, stacked under the currency button. */
+  var nav = document.querySelector(".site-header .nav");
+  if (nav) {
+    var curL = LANGS.filter(function (l) { return l[0] === lang; })[0] || LANGS[0];
+    var lp = document.createElement("div");
+    lp.className = "cur-pick lang-pick notranslate"; lp.setAttribute("translate", "no");
+    lp.innerHTML = '<span class="cur-label" aria-hidden="true">Language</span>' +
+      '<button type="button" class="cur-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">' +
+      '<img class="cur-flag" src="images/flags/' + curL[2] + '.svg" alt="" width="20" height="15"><b class="lang-long">' + curL[1] + '</b><b class="lang-short">' + curL[0].slice(0, 2).toUpperCase() + '</b><span class="cur-caret" aria-hidden="true"></span></button>' +
+      '<ul class="cur-list" role="listbox" aria-label="Select language" hidden>' + LANGS.map(function (l) {
+        return '<li role="option" tabindex="-1" data-lang="' + l[0] + '" aria-selected="' + (l[0] === lang) + '"><img class="cur-flag" src="images/flags/' + l[2] + '.svg" alt="" width="20" height="15"><b>' + l[1] + "</b></li>";
+      }).join("") + "</ul>";
+    var lb = lp.querySelector(".cur-btn"), ll = lp.querySelector(".cur-list");
+    function lopen(on) { ll.hidden = !on; lb.setAttribute("aria-expanded", on ? "true" : "false"); }
+    lb.addEventListener("click", function (e) { e.stopPropagation(); lopen(ll.hidden); });
+    ll.addEventListener("click", function (e) { var it = e.target.closest("li"); if (!it) return; var c = it.getAttribute("data-lang"); lopen(false); if (c !== lang) choose(c); });
+    document.addEventListener("click", function (e) { if (!lp.contains(e.target)) lopen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lopen(false); });
+    var cp = nav.querySelector(".cur-pick");
+    var stack = document.createElement("div");
+    stack.className = "pick-stack";
+    if (cp) { cp.parentNode.insertBefore(stack, cp); stack.appendChild(cp); }
+    else nav.insertBefore(stack, nav.querySelector(".wx-chip") || nav.querySelector(".menu-toggle"));
+    stack.appendChild(lp);
+  }
+
   /* Keep names, numbers and contact details as they are. */
   document.querySelectorAll(".brand-name, .copyright, .cur-pick, a[href^='tel:'], a[href^='mailto:'], .bb-price").forEach(function (el) {
     el.classList.add("notranslate"); el.setAttribute("translate", "no");

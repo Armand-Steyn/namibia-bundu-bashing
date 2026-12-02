@@ -791,7 +791,7 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 }
 
 /* ---------- Custom icons in context ---------- */
-.feature-icon .ico { --ico-c: #fff; font-size: 1.9rem; vertical-align: middle; }
+.feature-icon .ico { --ico-c: #fff; font-size: 1.65rem; vertical-align: middle; }
 .time-need .ico { --ico-c: #e0b44c; margin-right: 3px; }
 .pickup-badge .ico, .pickup-banner .ico { --ico-c: var(--acacia); font-size: 1.15em; margin-right: 2px; }
 .act-ph span .ico { --ico-c: rgba(255, 248, 235, .95); font-size: 1em; vertical-align: middle; }
@@ -876,3 +876,27 @@ body { top: 0 !important; }
 @media (min-width: 1081px) { .lang-item .sub-toggle { white-space: nowrap; display: inline-flex; align-items: center; } }
 @media (min-width: 1081px) { .lang-item .sub-toggle > span[aria-hidden] { display: none; } .lang-item .sub-toggle { padding-left: 8px; padding-right: 8px; } .lang-item .sub-toggle .lang-flag { width: 22px; height: 16px; margin: 0; } }
 @media (min-width: 1081px) { .lang-list { max-height: calc(100vh - 120px); overflow-y: auto; } }
+
+/* Currency + Language stacked in the header (phones and computers) */
+.pick-stack { display: flex; flex-direction: column; gap: 4px; align-items: stretch; flex-shrink: 0; margin-right: 8px; }
+.pick-stack .cur-pick { margin-right: 0; display: grid; grid-template-columns: auto; justify-items: stretch; }
+.pick-stack .cur-label { text-align: left; margin: 0 0 2px 4px; font-size: .56rem; }
+.pick-stack .cur-btn { padding: 3px 9px 3px 7px; font-size: .8rem; }
+.pick-stack .cur-btn .cur-caret { margin-left: auto; }
+.lang-pick .cur-list { min-width: 170px; }
+.lang-short { display: none; }
+.menu .lang-item { display: none !important; }
+@media (max-width: 1280px) { .lang-pick .lang-long { display: none; } .lang-pick .lang-short { display: inline; } }
+@media (max-width: 480px) {
+  .pick-stack { gap: 2px; margin-right: 6px; }
+  .pick-stack .cur-label { font-size: .5rem; margin-bottom: 1px; }
+  .pick-stack .cur-btn { font-size: .74rem; padding: 2px 7px 2px 5px; gap: 4px; }
+  .pick-stack .cur-flag { width: 16px; height: 12px; }
+  .lang-pick .cur-list { right: -60px; }
+}
+@media (max-width: 480px) { .pick-stack { align-self: flex-start; margin-top: 2px; } }
+@media (max-width: 560px) { .nav .brand { min-width: 0; flex: 1 1 auto; } .nav .brand-name { white-space: normal; min-width: 0; } .brand-slogan { white-space: normal; } }
+/* Centre icons inside their tiles */
+.feature-icon .ico, .perk-list .ico, .act-ph .ico, .value-ico .ico, .wx-ico .ico, .wx-day-ico .ico, .wx-chip-ico .ico, .time-need .ico { margin: 0; }
+.feature-icon { display: flex; align-items: center; justify-content: center; }
+.time-need .ico { margin-right: 4px; }
