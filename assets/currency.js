@@ -1,0 +1,146 @@
+/* ---------- Currency selector ----------
+   Shows prices in the visitor's chosen currency.
+   Namibian Dollar (N$) prices in the HTML stay the master prices.
+   Foreign prices = N$ price x today's exchange rate (open.er-api.com) x 1.07 (7% margin).
+   To change the margin, edit MARKUP below. */
+(function () {
+  var MARKUP = 1.07;
+  var KEY = "bb-currency", RKEY = "bb-rates";
+  var LIST = [
+    ["NAD", "N$ Namibian dollar"], ["ZAR", "R South African rand"], ["USD", "US$ US dollar"],
+    ["EUR", "€ Euro"], ["GBP", "£ British pound"], ["CHF", "CHF Swiss franc"],
+    ["AUD", "A$ Australian dollar"], ["CAD", "C$ Canadian dollar"], ["CNY", "¥ Chinese yuan"], ["JPY", "¥ Japanese yen"]
+  ];
+  var NOTE = "Payments in foreign currency must be confirmed and will be charged at the exchange rate on the day of payment, plus any additional exchange fees.";
+  window.BB_FX_NOTE = NOTE;
+  var rates = null, cur = "NAD";
+  try { cur = localStorage.getItem(KEY) || "NAD"; } catch (e) {}
+
+  function fmt(v, c) {
+    try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: c, maximumFractionDigits: 0 }).format(v); }
+    catch (e) { return c + " " + Math.round(v).toLocaleString("en-GB"); }
+  }
+  function nadFmt(v) { return "N$" + v.toLocaleString("en-GB"); }
+  window.BB_FX_LINE = function () {
+    if (cur === "NAD" || !rates) return "";
+    return "\n\nPrices viewed in " + cur + " on the website (approximate).\nNote: " + NOTE;
+  };
+
+  /* Wrap every "N$1,234" in the page so it can be switched. */
+  var RX = /N\$\s?(\d[\d,]*)/g;
+  function wrap(root) {
+    if (!root || root.nodeType !== 1 || root.closest("script,style,select,textarea,.fx,.cur-pick")) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || p.closest("script,style,select,option,textarea,.fx,.bb-price,.cur-pick,.fx-note")) return NodeFilter.FILTER_REJECT;
+        RX.lastIndex = 0; return RX.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function (n) {
+      var s = n.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      RX.lastIndex = 0;
+      while ((m = RX.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var sp = document.createElement("span");
+        sp.className = "bb-price"; sp.setAttribute("data-nad", m[1].replace(/,/g, "")); sp.textContent = m[0];
+        frag.appendChild(sp); last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  var BLOCKS = ".price-card, .offer-prices, .tour-price";
+  function apply() {
+    var foreign = cur !== "NAD" && rates && rates[cur];
+    document.querySelectorAll(".bb-price").forEach(function (sp) {
+      var nad = +sp.getAttribute("data-nad");
+      sp.textContent = foreign ? "≈ " + fmt(nad * rates[cur] * MARKUP, cur) : nadFmt(nad);
+      sp.title = foreign ? "N$" + nad.toLocaleString("en-GB") + " (Namibian dollars)" : "";
+      var nx = sp.nextSibling;
+      if (nx && nx.nodeType === 1 && nx.tagName === "SMALL" && /^\.\d\d$/.test(nx.textContent.trim())) nx.hidden = !!foreign;
+    });
+    document.querySelectorAll(".fx-note.auto").forEach(function (n) { n.remove(); });
+    if (foreign) {
+      var seen = [];
+      document.querySelectorAll(".bb-price").forEach(function (sp) {
+        var b = sp.closest(BLOCKS);
+        if (!b || seen.indexOf(b) !== -1) return; seen.push(b);
+        var p = document.createElement("p");
+        p.className = "fx-note auto" + (b.classList.contains("price-card") ? " fx-dark" : "");
+        p.textContent = "Prices in " + cur + " are approximate (N$ prices apply). " + NOTE;
+        if (b.classList.contains("price-card")) b.appendChild(p); else b.insertAdjacentElement("afterend", p);
+      });
+    }
+    document.querySelectorAll(".cur-pick select").forEach(function (s) { s.value = foreign ? cur : "NAD"; });
+  }
+
+  /* The selector, placed in the header next to the weather chip. */
+  function addPicker() {
+    var nav = document.querySelector(".site-header .nav");
+    if (!nav || nav.querySelector(".cur-pick")) return;
+    var lab = document.createElement("label");
+    lab.className = "cur-pick";
+    lab.innerHTML = '<span class="sr-only">Show prices in</span><span class="cur-ico" aria-hidden="true">💱</span><select aria-label="Show prices in currency">' +
+      LIST.map(function (c) { return '<option value="' + c[0] + '">' + c[0] + "</option>"; }).join("") + "</select>";
+    var sel = lab.querySelector("select");
+    LIST.forEach(function (c, i) { sel.options[i].title = c[1]; });
+    sel.addEventListener("change", function () {
+      cur = sel.value;
+      try { localStorage.setItem(KEY, cur); } catch (e) {}
+      if (cur !== "NAD" && !rates) { load(true); return; }
+      apply();
+    });
+    var anchor = nav.querySelector(".wx-chip") || nav.querySelector(".menu-toggle");
+    nav.insertBefore(lab, anchor);
+  }
+
+  function load(force) {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(RKEY) || "null"); } catch (e) {}
+    if (cached && cached.rates && Date.now() - cached.t < 6 * 3600e3 && !force) { rates = cached.rates; apply(); return; }
+    if (cached && cached.rates) { rates = cached.rates; apply(); }
+    fetch("https://open.er-api.com/v6/latest/NAD").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d.result !== "success") throw new Error("rates");
+        rates = d.rates;
+        try { localStorage.setItem(RKEY, JSON.stringify({ t: Date.now(), rates: rates })); } catch (e) {}
+        apply();
+      })
+      .catch(function () { if (!rates) { apply(); } });
+  }
+
+  /* Add the note to every WhatsApp message sent while a foreign currency is chosen. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a) return;
+    var orig = a.getAttribute("data-wa") || a.getAttribute("href");
+    a.setAttribute("data-wa", orig);
+    var line = window.BB_FX_LINE();
+    if (!line) { a.setAttribute("href", orig); return; }
+    a.setAttribute("href", orig + (orig.indexOf("?text=") === -1 ? "?text=" : "") + encodeURIComponent(line));
+  }, true);
+
+  /* Note under every booking form's send buttons. */
+  document.querySelectorAll("form.enquiry .btn-row").forEach(function (row) {
+    var p = document.createElement("p");
+    p.className = "fx-note form-note";
+    p.textContent = "All prices are in Namibian dollars (N$). " + NOTE;
+    row.insertAdjacentElement("afterend", p);
+  });
+
+  addPicker();
+  wrap(document.body);
+  if (cur !== "NAD") load(); else { apply(); }
+  /* The festive popup and other late content. */
+  new MutationObserver(function (list) {
+    var hit = false;
+    list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.classList.contains("fx-note") && !n.classList.contains("bb-price")) { wrap(n); hit = true; } }); });
+    if (hit && document.querySelector(".bb-price:not([data-done])")) {
+      document.querySelectorAll(".bb-price").forEach(function (s) { s.setAttribute("data-done", "1"); });
+      apply();
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+})();

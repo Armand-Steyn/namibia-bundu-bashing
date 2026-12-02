@@ -124,7 +124,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       (crBox && !crBox.hidden ? "Ship and date: " + (d.get("ship") || "Not given yet") + "\nTimes in port: " + (d.get("port_times") || "Not given yet") + "\n" : "") +
       "Travel dates: " + fmtDates(d.get("date_from"), d.get("date_to")) + "\n" +
       "Group size: " + (d.get("group") || "") + "\n\n" +
-      (d.get("message") || "");
+      (d.get("message") || "") + (window.BB_FX_LINE ? window.BB_FX_LINE() : "");
     var via = (e.submitter && e.submitter.value) || "email";
     if (via === "whatsapp") {
       window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" +
@@ -364,7 +364,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       "Times in port: " + (d.get("times") || "Not given yet") + "\n" +
       "Group size: " + (d.get("group") || "") + "\n" +
       "Would like to see:\n" + (stops.length ? stops.map(function (s) { return "- " + s; }).join("\n") : "- Not sure yet") + "\n\n" +
-      (d.get("message") || "");
+      (d.get("message") || "") + (window.BB_FX_LINE ? window.BB_FX_LINE() : "");
     var via = (e.submitter && e.submitter.value) || "whatsapp";
     if (via === "email") {
       window.location.href = "mailto:" + form.getAttribute("data-email") + "?subject=" +
