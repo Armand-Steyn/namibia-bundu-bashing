@@ -852,3 +852,7 @@ body.menu-open .wa-float, body.menu-open .listen-btn, body:has(.menu.open) .wa-f
   .menu .has-sub:not(.open) .submenu { display: none; }
   .menu .has-sub.open .submenu { display: block; }
 }
+.tools-hint { display: none; }
+@media (max-width: 1080px) { .tools-hint { display: block; font-size: .78rem; font-weight: 500; color: var(--earth-soft); margin-top: 1px; } }
+.sub-toggle span.tools-lbl { font-size: inherit; }
+@media (max-width: 1080px) { .menu .sub-toggle span.tools-lbl { display: block; } }

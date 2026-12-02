@@ -1,4 +1,4 @@
-/* Namibia Bundu Bashing Tour & Safari cc — small site helpers.
+/* Namibia Bundu Bashing Tours & Safaris cc — small site helpers.
    No outside services are used. */
 
 /* ---------- Mobile menu ---------- */
