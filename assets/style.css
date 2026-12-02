@@ -924,3 +924,4 @@ body { top: 0 !important; }
 .cam-cta { margin-top: 28px; padding: 22px; border-radius: var(--radius); background: var(--sand-deep); text-align: center; }
 .cam-cta .btn-row { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .cam-live { animation: none; } }
+.brand-since { display: block; white-space: nowrap; font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: .78em; margin-top: 1px; }
