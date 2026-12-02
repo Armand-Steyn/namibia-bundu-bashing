@@ -900,3 +900,11 @@ body { top: 0 !important; }
 .feature-icon .ico, .perk-list .ico, .act-ph .ico, .value-ico .ico, .wx-ico .ico, .wx-day-ico .ico, .wx-chip-ico .ico, .time-need .ico { margin: 0; }
 .feature-icon { display: flex; align-items: center; justify-content: center; }
 .time-need .ico { margin-right: 4px; }
+/* Reviews link in the menu */
+.menu-review a .star { color: #d9a32a; font-size: 1.05em; }
+@media (max-width: 1080px) { .menu-review a { font-weight: 600; } }
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .menu a, .menu .sub-toggle { padding-left: 8px; padding-right: 8px; font-size: .92rem; }
+  .nav { gap: 10px; }
+  .brand-name { font-size: 1.2rem; }
+}
