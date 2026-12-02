@@ -212,9 +212,9 @@ form.enquiry input:focus, form.enquiry select:focus, form.enquiry textarea:focus
 .site-footer li a:hover, .contact-list a:hover { text-decoration: underline; }
 .contact-list a { font-weight: 600; font-size: 1.05rem; }
 
-/* Floating WhatsApp button (bottom-left; Listen button sits bottom-right) */
+/* Floating WhatsApp button (bottom-right) */
 .wa-float {
-  position: fixed; left: 16px; bottom: 16px; z-index: 30;
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
   display: flex; align-items: center; gap: 6px;
   background: #1f8f4e; color: #fff; text-decoration: none; font-weight: 600;
   padding: 12px 18px; border-radius: 999px;
@@ -840,3 +840,6 @@ h3 > .ico:first-child { margin-right: 2px; }
 @media (max-width: 1080px) { .grp-toggle, .grp-link > a { padding-left: 18px; } }
 /* WhatsApp logo in its own green in contact lists */
 .site-footer a[href*="wa.me"] svg.ico, .contact-list a[href*="wa.me"] svg.ico { color: #25D366; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+/* Hide the floating WhatsApp and Listen buttons while the phone menu is open */
+body.menu-open .wa-float, body.menu-open .listen-btn, body:has(.menu.open) .wa-float, body:has(.menu.open) .listen-btn { display: none !important; }
+@media (max-width: 1080px) { .menu.open { padding-bottom: 40px; } }

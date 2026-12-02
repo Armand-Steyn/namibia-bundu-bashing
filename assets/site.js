@@ -10,6 +10,9 @@
     var open = menu.classList.toggle("open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
+  /* Keep a body class in step with the menu, so floating buttons hide while it is open. */
+  new MutationObserver(function () { document.body.classList.toggle("menu-open", menu.classList.contains("open")); })
+    .observe(menu, { attributes: true, attributeFilter: ["class"] });
 })();
 
 /* ---------- Placeholder "photos" ----------
@@ -136,57 +139,6 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
       "mailto:" + to + "?subject=" + encodeURIComponent("Tour enquiry from " + (d.get("name") || "website")) +
       "&body=" + encodeURIComponent(body);
   });
-})();
-
-/* ---------- Listen: read the page aloud ----------
-   Uses the free speech voice built into the visitor's browser.
-   No account, no cost. Hidden automatically if the browser can't speak. */
-(function () {
-  if (!("speechSynthesis" in window)) return;
-  var synth = window.speechSynthesis;
-  var btn = document.createElement("button");
-  btn.className = "listen-btn";
-  btn.type = "button";
-  btn.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="label">Listen to this page</span>';
-  btn.setAttribute("aria-label", "Read this page aloud");
-  document.body.appendChild(btn);
-  var label = btn.querySelector(".label");
-
-  function pageText() {
-    var main = document.querySelector("main");
-    if (!main) return "";
-    var clone = main.cloneNode(true);
-    clone.querySelectorAll(".ph-note, .photo-tag, form, script, [aria-hidden='true']").forEach(function (n) { n.remove(); });
-    var parts = [];
-    clone.querySelectorAll("h1, h2, h3, p, li").forEach(function (n) {
-      var t = n.textContent.replace(/\s+/g, " ").trim();
-      if (t) parts.push(t);
-    });
-    return parts.join(". ").replace(/\.\s*\./g, ".");
-  }
-
-  function pickVoice() {
-    var voices = synth.getVoices();
-    return voices.find(function (v) { return /en[-_](ZA|GB)/i.test(v.lang); }) ||
-           voices.find(function (v) { return /^en/i.test(v.lang); }) || null;
-  }
-
-  function reset() { btn.classList.remove("playing"); label.textContent = "Listen to this page"; btn.setAttribute("aria-label", "Read this page aloud"); }
-
-  btn.addEventListener("click", function () {
-    if (synth.speaking) { synth.cancel(); reset(); return; }
-    var u = new SpeechSynthesisUtterance(pageText());
-    var v = pickVoice();
-    if (v) { u.voice = v; u.lang = v.lang; }
-    u.rate = 0.95;
-    u.onend = reset;
-    u.onerror = reset;
-    synth.speak(u);
-    btn.classList.add("playing");
-    label.textContent = "Stop reading";
-    btn.setAttribute("aria-label", "Stop reading aloud");
-  });
-  window.addEventListener("pagehide", function () { synth.cancel(); });
 })();
 
 /* ---------- Ratings and feedback form ----------
