@@ -239,13 +239,17 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   box.innerHTML =
     '<div class="offer-card">' +
       '<button class="offer-close" type="button" aria-label="Close">&times;</button>' +
-      '<div class="offer-img"><img src="images/cover-sandwich-harbour-4x4.jpg" alt=""><span class="offer-badge">Save up to 20%</span></div>' +
+      '<div class="offer-img"><img src="images/cover-sandwich-harbour-4x4.jpg" alt=""><span class="offer-badge">Save up to 62%</span></div>' +
       '<div class="offer-body">' +
         '<p class="offer-tag">Festive season special</p>' +
         '<h2 id="offer-title">Self-drive tours to Sandwich Harbour</h2>' +
         '<div class="offer-prices">' +
-          '<div><span>Per vehicle</span><strong class="offer-std">N$1,999</strong></div>' +
-          '<div class="offer-best"><span>4 or more vehicles</span><strong>N$1,599</strong><em>per vehicle</em></div>' +
+          '<ul class="offer-tiers">' +
+            '<li><span>1 vehicle</span><strong>N$4,499</strong></li>' +
+            '<li><span>2 vehicles</span><strong>N$2,499</strong><em>each &middot; save 44%</em></li>' +
+            '<li><span>3 vehicles</span><strong>N$1,999</strong><em>each &middot; save 55%</em></li>' +
+          '</ul>' +
+          '<div class="offer-best"><span class="offer-flag">Best deal</span><span>4 or more vehicles</span><strong>N$1,699</strong><em>per vehicle</em><b class="offer-save">Save 62%</b></div>' +
         '</div>' +
         '<p class="offer-incl">&#10003; Permits included &nbsp; &#10003; Two-way radios between all vehicles</p>' +
         '<div class="btn-row" style="margin-top:14px"><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp</a>' +

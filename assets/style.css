@@ -718,3 +718,18 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 }
 .submenu.mega a { white-space: normal; }
 @media (max-width: 1080px) { .menu.open { max-height: calc(100vh - 90px); overflow-y: auto; overscroll-behavior: contain; } }
+
+/* ---------- Popup price tiers ---------- */
+.offer-prices { align-items: stretch; }
+.offer-prices .offer-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; background: none; }
+.offer-tiers li { background: var(--sand); border-radius: 10px; padding: 6px 10px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 8px; }
+.offer-tiers li span { font-size: .72rem; }
+.offer-tiers li strong { font-size: 1.05rem; text-align: right; }
+.offer-tiers li em { grid-column: 1 / -1; font-style: normal; font-size: .75rem; color: #1d5e33; font-weight: 700; }
+.offer-tiers li span { white-space: nowrap; }
+.offer-best { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.offer-flag { position: absolute; top: -10px; right: 10px; background: #e0b44c; color: #2a1a0c !important; border-radius: 999px; padding: 2px 10px; font-size: .68rem !important; }
+.offer-save { display: inline-block; margin-top: 6px; background: #1f8f4e; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: .85rem; width: fit-content; }
+.price-tiers { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
+.price-tiers li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed rgba(255,255,255,.2); padding-bottom: 3px; }
+.price-tiers em { font-style: normal; color: #9fe0b5; font-size: .8rem; margin-left: 6px; }
