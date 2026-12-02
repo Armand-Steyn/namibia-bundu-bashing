@@ -815,3 +815,26 @@ h3 > .ico:first-child { margin-right: 2px; }
   50% { box-shadow: 0 0 0 4px rgba(91,107,58,.28); background-color: #d6ebc9; }
 }
 @media (prefers-reduced-motion: reduce) { .pickup-badge, .pickup-banner { animation: none; } }
+
+/* ---------- Tours & Services menu with collapsible groups ---------- */
+.tours-menu { list-style: none; }
+.tours-menu > li { list-style: none; border-top: 1px solid rgba(60,40,20,.08); }
+.tours-menu > li:first-child { border-top: 0; }
+.grp-toggle, .grp-link > a { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; background: none; border: 0; font: inherit; font-weight: 600; font-size: .95rem; color: var(--earth); text-align: left; cursor: pointer; text-decoration: none; border-radius: 8px; }
+.grp-toggle small, .grp-link small { font-weight: 500; }
+.grp-toggle:hover, .grp-link > a:hover { background: var(--sand); }
+.grp-label small { display: block; margin-top: 1px; font-size: .78rem; }
+.grp-sign { position: relative; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--sand-deep); }
+.grp-sign::before, .grp-sign::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; background: var(--earth); border-radius: 2px; transition: transform .2s; }
+.grp-sign::after { transform: rotate(90deg); }
+.grp-toggle[aria-expanded="true"] .grp-sign { background: var(--earth); }
+.grp-toggle[aria-expanded="true"] .grp-sign::before, .grp-toggle[aria-expanded="true"] .grp-sign::after { background: #fff; }
+.grp-toggle[aria-expanded="true"] .grp-sign::after { transform: rotate(0); }
+.grp-items { list-style: none; margin: 0 0 6px; padding: 0; }
+.grp-items[hidden] { display: none; }
+.grp-all a { padding: 6px 12px 6px 26px; font-size: .86rem; font-weight: 600; color: var(--dune); }
+@media (min-width: 1081px) {
+  .submenu.tours-menu { left: auto; right: 16px; top: calc(100% - 6px); transform: none; width: 380px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 8px; }
+}
+.submenu.tours-menu a { white-space: normal; }
+@media (max-width: 1080px) { .grp-toggle, .grp-link > a { padding-left: 18px; } }
