@@ -856,3 +856,23 @@ body.menu-open .wa-float, body.menu-open .listen-btn, body:has(.menu.open) .wa-f
 @media (max-width: 1080px) { .tools-hint { display: block; font-size: .78rem; font-weight: 500; color: var(--earth-soft); margin-top: 1px; } }
 .sub-toggle span.tools-lbl { font-size: inherit; }
 @media (max-width: 1080px) { .menu .sub-toggle span.tools-lbl { display: block; } }
+
+/* ---------- Language picker ---------- */
+.lang-flag { width: 18px; height: 13px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); vertical-align: -1px; margin-right: 6px; object-fit: cover; }
+.lang-list li button { display: flex; align-items: center; width: 100%; padding: 8px 12px; border: 0; background: none; font: inherit; font-size: .9rem; color: var(--earth); text-align: left; border-radius: 8px; cursor: pointer; }
+.lang-list li button:hover { background: var(--sand); }
+.lang-list li button[aria-current="true"] { background: var(--earth); color: #fff; }
+@media (min-width: 1081px) {
+  .lang-item .lang-word { display: none; }
+  .lang-item .submenu { right: 0; left: auto; min-width: 190px; }
+}
+.gt-hidden { position: absolute !important; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+/* Hide Google Translate's own bar, tooltips and highlights */
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-l4eHX-hSRGPd { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight, font[style*="background-color"] { background: none !important; box-shadow: none !important; }
+.lang-note { color: var(--dune); font-weight: 600; }
+@media (max-width: 1080px) { .menu .lang-item .sub-toggle span.lang-word { display: inline; font-size: inherit; } .menu .lang-item .sub-toggle span.tools-lbl { display: flex; flex-wrap: wrap; align-items: center; } .lang-item .tools-hint { flex-basis: 100%; } }
+@media (min-width: 1081px) { .lang-item .sub-toggle { white-space: nowrap; display: inline-flex; align-items: center; } }
+@media (min-width: 1081px) { .lang-item .sub-toggle > span[aria-hidden] { display: none; } .lang-item .sub-toggle { padding-left: 8px; padding-right: 8px; } .lang-item .sub-toggle .lang-flag { width: 22px; height: 16px; margin: 0; } }
+@media (min-width: 1081px) { .lang-list { max-height: calc(100vh - 120px); overflow-y: auto; } }
