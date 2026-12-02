@@ -1,11 +1,21 @@
 /* ---------- Guest reviews carousel (home page) ----------
-   To add a review screenshot: put the image in images/reviews/ and add a line to REVIEWS below:
+   Add a review as text (copied word for word from the review site):
+     { title: "...", name: "...", date: "Dec 2024", text: "...", source: "viator" },
+   or as a screenshot image in images/reviews/:
      { img: "images/reviews/facebook-anna.jpg", source: "Facebook", alt: "Review by Anna on Facebook" },
    Only real reviews from guests. The carousel rolls on its own; touching/holding or hovering pauses it,
    arrows, dots and swiping skip to the next or previous review. */
 (function () {
   var REVIEWS = [
+    { source: "viator", title: "A must do tour if you visit Namibia!", name: "FilizTopaloglu", date: "Dec 2024",
+      text: "We arrived to Walvis Bay by a cruise ship and unluckily we needed a visa on arrival so we had to wait at the immigration for about 2,5 hours! (maybe it was the cruise company's lack of management) However, our driver Janni was very kind enough to wait for us without any complaints and the communication with the tour operator was very easy they said the waiting was more than okay. I was very relieved. So, because of the lost time we had to skip some parts of the program but that was understandable. We got to see the great Sandwich Harbour and we had a very nice lunch break at the desert. Overall, this tour is a must if you visit Namibia, I definitely recommend!" },
+    { source: "viator", title: "Jannie was an incredibly...", name: "Bruce_W", date: "May 2026",
+      text: "Jannie was an incredibly experienced driver and tour guide with over 20 years of experience in this area. He was fun and informative and the 4 of us had a great day with the other 3 jeeps in the convoy." }
   ];
+  var SOURCES = {
+    viator: '<span class="rv-src"><span class="rv-src-lbl">Review from</span><img src="images/reviews/viator-logo.jpg" alt="Viator, a Tripadvisor company" width="150" height="38"></span>'
+  };
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   var DELAY = 6000;
   var box = document.getElementById("rv-carousel");
   if (!box) return;
@@ -21,8 +31,12 @@
 
   track.innerHTML = REVIEWS.map(function (r, i) {
     return '<figure class="rv-slide" role="group" aria-roledescription="slide" aria-label="Review ' + (i + 1) + " of " + REVIEWS.length + '">' +
-      '<img src="' + r.img + '" alt="' + (r.alt || "Guest review") + '" loading="lazy">' +
-      (r.source ? "<figcaption>Review on " + r.source + "</figcaption>" : "") + "</figure>";
+      (r.img ? '<img src="' + r.img + '" alt="' + esc(r.alt || "Guest review") + '" loading="lazy">' +
+        (r.source && !SOURCES[r.source] ? "<figcaption>Review on " + esc(r.source) + "</figcaption>" : "")
+      : '<blockquote class="rv-card"><p class="g-stars rv-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>' +
+        '<h4 class="rv-title">' + esc(r.title) + '</h4><p class="rv-who notranslate" translate="no">' + esc(r.name) + ", " + esc(r.date) + "</p>" +
+        '<p class="rv-text">' + esc(r.text) + "</p></blockquote>") +
+      (SOURCES[r.source] || "") + "</figure>";
   }).join("");
   dotsBox.innerHTML = REVIEWS.map(function (r, i) {
     return '<button type="button" role="tab" aria-label="Review ' + (i + 1) + '"></button>';
@@ -34,8 +48,13 @@
   function go(n) {
     i = (n + REVIEWS.length) % REVIEWS.length;
     track.style.transform = "translateX(" + (-100 * i) + "%)";
+    fit();
     dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === i ? "true" : "false"); });
   }
+  /* The box takes the height of the review on show. */
+  function fit() { var sl = track.children[i]; if (sl) box.querySelector(".rv-viewport").style.height = sl.offsetHeight + "px"; }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
   function stop() { clearInterval(timer); timer = null; }
   function start() {
     stop();
