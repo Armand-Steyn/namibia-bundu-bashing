@@ -838,3 +838,5 @@ h3 > .ico:first-child { margin-right: 2px; }
 }
 .submenu.tours-menu a { white-space: normal; }
 @media (max-width: 1080px) { .grp-toggle, .grp-link > a { padding-left: 18px; } }
+/* WhatsApp logo in its own green in contact lists */
+.site-footer a[href*="wa.me"] svg.ico, .contact-list a[href*="wa.me"] svg.ico { color: #25D366; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
