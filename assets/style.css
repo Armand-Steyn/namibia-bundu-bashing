@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body {
   margin: 0;
   background: var(--sand);
@@ -754,3 +754,20 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 .form-note { margin-top: 12px; }
 @media (max-width: 560px) { .cur-pick { padding: 4px 6px; margin-right: 6px; } .cur-ico { display: none; } }
 .bb-price { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; display: inline !important; white-space: nowrap; margin: 0 !important; padding: 0 !important; background: none !important; }
+
+/* ---------- Tour type buttons (clearly clickable) ---------- */
+.tour-tabs-hint { margin: 0 0 10px; font-weight: 700; color: var(--earth-soft); font-size: .95rem; }
+.tour-tabs { background: none; padding: 0; border-radius: 0; gap: 10px; width: auto; }
+.tour-tab { background: #7a5a40; color: #fff; border: 2px solid #7a5a40; border-radius: 14px; padding: 12px 20px; text-align: left; box-shadow: 0 3px 8px rgba(40,25,10,.18); transition: background .15s, transform .15s; }
+.tour-tab:hover { background: #5e432f; border-color: #5e432f; transform: translateY(-1px); }
+.tour-tab small { opacity: .9; }
+.tour-tab[aria-selected="true"] { background: var(--earth); border-color: #e0b44c; color: #fff; }
+.tab-cta { display: block; margin-top: 6px; font-size: .78rem; font-weight: 700; color: #f3d48a; }
+.tab-cta::after { content: "Tap to view tours \203A"; }
+.tour-tab[aria-selected="true"] .tab-cta::after { content: "\2713  Showing below"; }
+@media (max-width: 700px) {
+  .tour-tabs { display: grid; grid-template-columns: 1fr; }
+  .tour-tab { width: 100%; position: relative; padding-right: 44px; }
+  .tour-tab::after { content: "\203A"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.8rem; line-height: 1; opacity: .85; }
+  .tour-tab[aria-selected="true"]::after { transform: translateY(-50%) rotate(90deg); color: #e0b44c; }
+}
