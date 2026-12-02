@@ -843,3 +843,12 @@ h3 > .ico:first-child { margin-right: 2px; }
 /* Hide the floating WhatsApp and Listen buttons while the phone menu is open */
 body.menu-open .wa-float, body.menu-open .listen-btn, body:has(.menu.open) .wa-float, body:has(.menu.open) .listen-btn { display: none !important; }
 @media (max-width: 1080px) { .menu.open { padding-bottom: 40px; } }
+
+/* Phone menu: Tours & Services and Tools fold away behind their own + toggle */
+@media (max-width: 1080px) {
+  .menu .sub-toggle { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .menu .sub-toggle::after { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sand-deep); color: var(--earth); font-size: 1.1rem; font-weight: 700; line-height: 1; }
+  .menu .has-sub.open > .sub-toggle::after { content: "\2212"; background: var(--earth); color: #fff; }
+  .menu .has-sub:not(.open) .submenu { display: none; }
+  .menu .has-sub.open .submenu { display: block; }
+}
