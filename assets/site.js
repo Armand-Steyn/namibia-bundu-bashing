@@ -339,3 +339,15 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     }
   });
 })();
+
+/* ---------- Live cams: load the YouTube player only when a camera is tapped ---------- */
+(function () {
+  document.querySelectorAll(".cam-player").forEach(function (box) {
+    var b = box.querySelector(".cam-play");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var id = box.getAttribute("data-vid");
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1" title="Live camera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    });
+  });
+})();
