@@ -11,6 +11,10 @@
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
   /* Keep a body class in step with the menu, so floating buttons hide while it is open. */
+  /* A link to a section on this page (e.g. Google review) closes the phone menu. */
+  menu.querySelectorAll('a[href*="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+  });
   new MutationObserver(function () { document.body.classList.toggle("menu-open", menu.classList.contains("open")); })
     .observe(menu, { attributes: true, attributeFilter: ["class"] });
 })();

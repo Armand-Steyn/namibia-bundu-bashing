@@ -944,3 +944,25 @@ body { top: 0 !important; }
 @media (min-width: 1081px) and (max-width: 1200px) { .menu a, .menu .sub-toggle { padding-left: 6px; padding-right: 6px; font-size: .86rem; } .nav { gap: 8px; } .menu-cams a { white-space: normal; text-align: center; line-height: 1.15; max-width: 7.5em; } }
 .returning-note { max-width: 34rem; margin: 22px auto 0; font-size: .9rem; color: var(--muted, #6b5a48); opacity: .9; }
 .returning-note .ico { --ico-c: #a8752a; vertical-align: -2px; margin-right: 4px; }
+/* Guest reviews carousel */
+.guest-reviews { max-width: 640px; margin: 34px auto 0; }
+.guest-reviews h3 { margin: 0 0 12px; }
+.rv-carousel { position: relative; display: flex; align-items: center; gap: 8px; }
+.rv-viewport { flex: 1; overflow: hidden; border-radius: var(--radius, 14px); background: var(--white, #fff); box-shadow: 0 6px 18px rgba(60,40,20,.12); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rv-track { display: flex; transition: transform .6s ease; }
+.rv-slide { flex: 0 0 100%; margin: 0; padding: 14px; box-sizing: border-box; text-align: center; }
+.rv-slide img { display: block; width: 100%; max-height: 460px; object-fit: contain; margin: 0 auto; border-radius: 8px; pointer-events: none; }
+.rv-slide figcaption { font-size: .82rem; color: var(--muted, #6b5a48); margin-top: 8px; }
+.rv-empty { padding: 26px 20px; }
+.rv-empty p { margin: 0 0 6px; }
+.rv-empty .g-stars { font-size: 1.3rem; margin-bottom: 8px; }
+.rv-nav { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(60,40,20,.2); background: #fff; color: #3a2a1e; font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.rv-nav:hover { background: #f6eddc; }
+.rv-single .rv-nav { display: none; }
+.rv-paused .rv-viewport { outline: 2px solid #e0a82e; }
+.rv-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.rv-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(60,40,20,.25); cursor: pointer; }
+.rv-dots button[aria-selected="true"] { background: #a8752a; }
+.rv-hint { font-size: .8rem; color: var(--muted, #6b5a48); margin-top: 8px; }
+@media (max-width: 560px) { .rv-nav { width: 34px; height: 34px; } .rv-carousel { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .rv-track { transition: none; } }
