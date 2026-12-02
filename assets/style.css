@@ -791,7 +791,7 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
 }
 
 /* ---------- Custom icons in context ---------- */
-.feature-icon .ico { --ico-c: #fff; font-size: 1.45rem; }
+.feature-icon .ico { --ico-c: #fff; font-size: 1.9rem; vertical-align: middle; }
 .time-need .ico { --ico-c: #e0b44c; margin-right: 3px; }
 .pickup-badge .ico, .pickup-banner .ico { --ico-c: var(--acacia); font-size: 1.15em; margin-right: 2px; }
 .act-ph span .ico { --ico-c: rgba(255, 248, 235, .95); font-size: 1em; vertical-align: middle; }
