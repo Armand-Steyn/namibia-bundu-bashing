@@ -36,7 +36,7 @@
     var slides = host.querySelectorAll(".deck-slide"), dots = dotsEl.querySelectorAll("button"), cur = 0, timer = null;
     function label(i) {
       var s = SLIDES[i];
-      nameEl.innerHTML = '<span class="deck-pin" aria-hidden="true">&#128205;</span><strong>' + s.region + "</strong>" +
+      nameEl.innerHTML = '<span class="deck-pin" aria-hidden="true"><i class="ico ico-pin" aria-hidden="true"></i></span><strong>' + s.region + "</strong>" +
         (s.places ? '<span class="deck-places">' + s.places + "</span>" : "");
     }
     function go(i) {

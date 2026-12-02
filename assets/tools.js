@@ -1,18 +1,18 @@
 /* Weather (Open-Meteo, free, no key) and currency converter (open.er-api.com, free, no key). */
 (function () {
   var WMO = {
-    0: ["☀️", "Clear sky"], 1: ["🌤️", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
-    45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
-    51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌦️", "Heavy drizzle"],
-    56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
-    61: ["🌧️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"],
-    66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
-    71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["🌨️", "Heavy snow"], 77: ["🌨️", "Snow grains"],
-    80: ["🌦️", "Rain showers"], 81: ["🌧️", "Rain showers"], 82: ["⛈️", "Heavy showers"],
-    85: ["🌨️", "Snow showers"], 86: ["🌨️", "Snow showers"],
-    95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm, hail"], 99: ["⛈️", "Thunderstorm, hail"]
+    0: ["sun", "Clear sky"], 1: ["partsun", "Mostly clear"], 2: ["partsun", "Partly cloudy"], 3: ["cloud", "Overcast"],
+    45: ["fog", "Fog"], 48: ["fog", "Fog"],
+    51: ["drizzle", "Light drizzle"], 53: ["drizzle", "Drizzle"], 55: ["drizzle", "Heavy drizzle"],
+    56: ["rain", "Freezing drizzle"], 57: ["rain", "Freezing drizzle"],
+    61: ["rain", "Light rain"], 63: ["rain", "Rain"], 65: ["rain", "Heavy rain"],
+    66: ["rain", "Freezing rain"], 67: ["rain", "Freezing rain"],
+    71: ["snow", "Light snow"], 73: ["snow", "Snow"], 75: ["snow", "Heavy snow"], 77: ["snow", "Snow grains"],
+    80: ["drizzle", "Rain showers"], 81: ["rain", "Rain showers"], 82: ["storm", "Heavy showers"],
+    85: ["snow", "Snow showers"], 86: ["snow", "Snow showers"],
+    95: ["storm", "Thunderstorm"], 96: ["storm", "Thunderstorm, hail"], 99: ["storm", "Thunderstorm, hail"]
   };
-  function wmo(c) { return WMO[c] || ["🌡️", "Weather"]; }
+  function wmo(c) { var w = WMO[c] || ["thermo", "Weather"]; return ['<i class="ico ico-' + w[0] + '" aria-hidden="true"></i>', w[1]]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
@@ -27,7 +27,7 @@
   if (chip) {
     forecast(-22.6784, 14.5266).then(function (d) {
       var w = wmo(d.current.weather_code);
-      chip.querySelector(".wx-chip-ico").textContent = w[0];
+      chip.querySelector(".wx-chip-ico").innerHTML = w[0];
       chip.querySelector(".wx-chip-t").textContent = Math.round(d.current.temperature_2m) + "°C";
       chip.title = w[1] + " in Swakopmund";
       chip.hidden = false;

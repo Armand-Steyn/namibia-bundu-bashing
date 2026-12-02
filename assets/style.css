@@ -789,3 +789,21 @@ form.enquiry .builder-picks input { width: 18px; height: 18px; min-height: 0; pa
   .cur-label { font-size: .55rem; letter-spacing: .03em; }
   .cur-list { right: -70px; min-width: 210px; }
 }
+
+/* ---------- Custom icons in context ---------- */
+.feature-icon .ico { --ico-c: #fff; font-size: 1.45rem; }
+.time-need .ico { --ico-c: #e0b44c; margin-right: 3px; }
+.pickup-badge .ico, .pickup-banner .ico { --ico-c: var(--acacia); font-size: 1.15em; margin-right: 2px; }
+.act-ph span .ico { --ico-c: rgba(255, 248, 235, .95); font-size: 1em; vertical-align: middle; }
+.act-ph span { filter: drop-shadow(0 4px 10px rgba(0,0,0,.2)); }
+.deck-pin .ico { --ico-c: #e0b44c; }
+.wx-chip-ico .ico { font-size: 1.1em; }
+.wx-ico .ico { font-size: 1em; vertical-align: middle; }
+.wx-day-ico .ico { font-size: 1.4em; }
+.tour-card h3 .ico, .value-body h3 .ico { --ico-c: var(--dune); }
+.value-ico .ico { font-size: 1.1em; }
+.perk-list .ico { font-size: 1.6rem; --ico-c: var(--dune); }
+.shuttle-eyebrow .ico { --ico-c: var(--acacia); }
+.cruise-jump .ico { --ico-c: currentColor; background-color: currentColor; }
+h3 > .ico:first-child { margin-right: 2px; }
+.perk-list .ico { display: block; margin-bottom: 6px; }
