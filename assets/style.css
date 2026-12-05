@@ -1026,3 +1026,4 @@ body { top: 0 !important; }
 .ntb-reg a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
 .badge-list img { width: 84px; height: 56px; border-radius: 8px; background: #fff; }
 #accreditations { scroll-margin-top: 110px; }
+.anchor-alias { position: relative; top: -120px; display: block; height: 0; }
