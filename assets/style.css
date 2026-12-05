@@ -1056,3 +1056,28 @@ body { top: 0 !important; }
   .offer-body .btn-row { margin-top: 10px !important; gap: 8px; flex-wrap: nowrap; }
   .offer-body .btn-row .btn { padding: 10px 14px; font-size: .9rem; flex: 1; justify-content: center; text-align: center; white-space: nowrap; }
 }
+/* Multi-day safari planner */
+form.safari-planner { max-width: 760px; margin: 0 auto; }
+.planner-intro { margin: 0 0 18px; }
+.chip-picks { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin-bottom: 20px !important; }
+.chip-picks legend { width: 100%; }
+.chip-picks legend small, form.safari-planner label small { font-weight: 400; color: var(--earth-soft); }
+form.enquiry .chip-picks label { padding: 8px 12px; border: 2px solid transparent; }
+form.enquiry .chip-picks label:has(input:checked) { border-color: var(--acacia); background: #fff; }
+.planner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.planner-quote { display: flex; align-items: center; gap: 8px; background: var(--sand); border-radius: 10px; padding: 10px 14px; font-weight: 600; margin: 6px 0 14px; }
+.planner-quote .ico { --ico-c: #a8752a; font-size: 1.2rem; flex: none; }
+@media (max-width: 380px) { .planner-row { grid-template-columns: 1fr; } }
+/* Safari planner: regions */
+.region-picks { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+.region-picks legend { font-weight: 600; margin-bottom: 8px; }
+.region-note { display: flex; gap: 8px; align-items: flex-start; background: #fbf1dc; border-left: 4px solid #e0a82e; border-radius: 8px; padding: 10px 12px; font-size: .9rem; margin: 0 0 14px; }
+.region-note .ico { --ico-c: #a8752a; flex: none; margin-top: 3px; }
+.region-group { margin-bottom: 12px; }
+.region-title { margin: 0 0 6px; font-weight: 700; color: var(--earth); }
+.region-title small { font-weight: 500; color: var(--earth-soft); }
+.region-picks .chip-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+form.enquiry .region-picks label { display: flex; align-items: center; gap: 10px; font-weight: 500; padding: 8px 12px; background: var(--sand); border-radius: 10px; cursor: pointer; margin: 0; border: 2px solid transparent; }
+form.enquiry .region-picks input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--acacia); }
+form.enquiry .region-picks label:has(input:checked) { border-color: var(--acacia); background: #fff; }
+.region-warn { background: #fdecea; color: #8a2a1e; border-radius: 8px; padding: 10px 12px; font-size: .9rem; font-weight: 600; margin: 8px 0 0; }
