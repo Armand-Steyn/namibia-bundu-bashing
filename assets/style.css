@@ -1021,3 +1021,8 @@ body { top: 0 !important; }
 @media (max-width: 560px) { .panel-photo img { aspect-ratio: 16/9; } }
 .panel-photo img { height: auto; }
 .photo-cruiser img { object-position: 50% 0; }
+/* Registered & recognised */
+.ntb-reg { font-size: .82rem; margin: 10px 0 0; opacity: .9; }
+.ntb-reg a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.badge-list img { width: 84px; height: 56px; border-radius: 8px; background: #fff; }
+#accreditations { scroll-margin-top: 110px; }
