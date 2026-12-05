@@ -320,7 +320,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
 
 /* ---------- Cruise private package builder ---------- */
 (function () {
-  var form = document.querySelector("form.builder");
+  var form = document.querySelector("form.builder:not(.safari-planner)");
   if (!form) return;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -362,4 +362,50 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   if (!h) return;
   function set() { document.documentElement.style.setProperty("--hdr-h", h.offsetHeight + "px"); }
   set(); window.addEventListener("resize", set);
+})();
+
+/* ---------- Multi-day safari planner (Tours page): sends a quote request ---------- */
+(function () {
+  var form = document.querySelector("form.safari-planner");
+  if (!form) return;
+  /* Gentle hint when the chosen regions need more days than picked. */
+  var warn = form.querySelector(".region-warn"), daysSel = form.querySelector("[name=days]");
+  function check() {
+    if (!warn) return;
+    var regions = {};
+    form.querySelectorAll("input[data-region]:checked").forEach(function (c) { if (c.getAttribute("data-region") !== "Beyond") regions[c.getAttribute("data-region")] = 1; });
+    var n = Object.keys(regions).length, need = n * 5, days = parseInt(daysSel && daysSel.value, 10);
+    if (n > 1 && (!days || days < need)) {
+      warn.hidden = false;
+      warn.textContent = "You have picked " + n + " regions (" + Object.keys(regions).join(", ") + "). We recommend at least " + need + " days, so you can enjoy them without rushing.";
+    } else warn.hidden = true;
+  }
+  form.addEventListener("change", check);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    function list(n, none) { var v = d.getAll(n); return v.length ? v.map(function (s) { return "- " + s; }).join("\n") : "- " + none; }
+    var from = d.get("date_from"), to = d.get("date_to");
+    var body =
+      "Multi-day safari quote request\n\n" +
+      "Name: " + (d.get("name") || "") + "\n" +
+      "Email: " + (d.get("email") || "") + "\n" +
+      (d.get("phone") ? "Phone: " + d.get("phone") + "\n" : "") +
+      "Guests: " + (d.get("guests") || "") + "\n" +
+      "Days: " + (d.get("days") || "") + "\n" +
+      "Dates: " + (from ? from + (to ? " to " + to : "") : "Not fixed yet") + "\n" +
+      "Trip: " + (d.get("trip") || "") + "\n" +
+      "Meals: " + (d.get("meals") || "") + "\n" +
+      "Accommodation:\n" + list("stay", "No preference") + "\n" +
+      "Places:\n" + list("area", "Not sure yet") + "\n" +
+      (d.get("message") ? "\nNotes: " + d.get("message") + "\n" : "") +
+      (window.BB_FX_LINE ? window.BB_FX_LINE() : "");
+    var via = (e.submitter && e.submitter.value) || "whatsapp";
+    if (via === "email") {
+      window.location.href = "mailto:" + form.getAttribute("data-email") + "?subject=" +
+        encodeURIComponent("Multi-day safari quote: " + (d.get("name") || "") + ", " + (d.get("guests") || "") + " guests") + "&body=" + encodeURIComponent(body);
+    } else {
+      window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(body), "_blank", "noopener");
+    }
+  });
 })();
