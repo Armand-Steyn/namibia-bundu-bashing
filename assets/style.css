@@ -1027,3 +1027,32 @@ body { top: 0 !important; }
 .badge-list img { width: 84px; height: 56px; border-radius: 8px; background: #fff; }
 #accreditations { scroll-margin-top: 110px; }
 .anchor-alias { position: relative; top: -120px; display: block; height: 0; }
+/* Compact Christmas popup on phones: whole card fits one screen */
+@media (max-width: 560px) {
+  .offer-pop { padding: 10px; }
+  .offer-card { max-height: calc(100dvh - 20px); border-radius: 16px; }
+  .offer-img { aspect-ratio: 16/6.2; border-radius: 16px 16px 0 0; }
+  .offer-img img { object-position: 40% 55%; }
+  .offer-img img.xmas-tree { width: 104px; top: 0; left: 4px; }
+  .offer-badge { font-size: .68rem; padding: 4px 10px; left: auto; right: 10px; bottom: 8px; }
+  .offer-close { width: 32px; height: 32px; font-size: 1.3rem; top: 8px; right: 8px; }
+  .offer-body { padding: 10px 14px 14px; }
+  .offer-tag { font-size: .68rem; margin-bottom: 2px; }
+  .offer-body h2 { font-size: 1.15rem; margin: 0 0 8px; line-height: 1.2; }
+  .offer-prices { gap: 8px; }
+  .offer-prices .offer-tiers { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .offer-tiers li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px; gap: 1px; }
+  .offer-tiers li span { font-size: .62rem; letter-spacing: .04em; }
+  .offer-tiers li strong { font-size: 1rem; text-align: center; }
+  .offer-tiers li em { font-size: .62rem; line-height: 1.2; }
+  .offer-prices .offer-best { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; padding: 12px 12px 8px; }
+  .offer-best > span:not(.offer-flag) { grid-column: 1; font-size: .68rem; }
+  .offer-best strong { grid-column: 1; font-size: 1.5rem; }
+  .offer-best em { grid-column: 1; font-size: .75rem; }
+  .offer-best .offer-save { grid-column: 2; grid-row: 1 / span 3; margin: 0; font-size: .85rem; }
+  .offer-flag { top: -9px; font-size: .6rem !important; }
+  .offer-incl { margin-top: 8px; font-size: .78rem; }
+  .offer-body .fx-note { margin-top: 6px; font-size: .7rem; }
+  .offer-body .btn-row { margin-top: 10px !important; gap: 8px; flex-wrap: nowrap; }
+  .offer-body .btn-row .btn { padding: 10px 14px; font-size: .9rem; flex: 1; justify-content: center; text-align: center; white-space: nowrap; }
+}
