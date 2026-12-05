@@ -1010,3 +1010,14 @@ body { top: 0 !important; }
 .price-card img.xmas-tree { width: 124px; top: -82px; left: -20px; }
 @media (max-width: 560px) { .offer-img img.xmas-tree { width: 112px; } .price-card img.xmas-tree { width: 108px; top: -70px; left: -10px; } }
 @media (max-width: 560px) { .promo-grid .price-card { margin-top: 44px; } }
+/* Jannie portrait and real photos */
+.card-img.guide-portrait { background: linear-gradient(180deg, #e8d6b5, #f3e7d3); display: grid; place-items: center; padding: 26px 0 18px; aspect-ratio: auto; height: auto; }
+.card-img.guide-portrait img { width: 210px; height: 210px; object-fit: cover; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 10px 24px -10px rgba(60,40,20,.5); }
+.photo-cruiser { aspect-ratio: 4/5; max-height: 560px; }
+.photo-cruiser img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.panel-photo { margin: 0 0 22px; border-radius: var(--radius); overflow: hidden; position: relative; }
+.panel-photo img { display: block; width: 100%; aspect-ratio: 12/5; object-fit: cover; }
+.panel-photo figcaption { position: absolute; left: 12px; bottom: 10px; background: rgba(20,12,6,.65); color: #fff; font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+@media (max-width: 560px) { .panel-photo img { aspect-ratio: 16/9; } }
+.panel-photo img { height: auto; }
+.photo-cruiser img { object-position: 50% 0; }
