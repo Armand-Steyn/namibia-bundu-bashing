@@ -78,7 +78,7 @@
       });
     }
     var shown = zar ? "ZAR" : foreign ? cur : "NAD";
-    document.querySelectorAll(".cur-pick").forEach(function (p) {
+    document.querySelectorAll(".cur-pick:not(.lang-pick)").forEach(function (p) {
       p.querySelector(".cur-btn").innerHTML = flag(shown) + "<b>" + shown + '</b><span class="cur-caret" aria-hidden="true"></span>';
       p.querySelectorAll("li").forEach(function (li) { li.setAttribute("aria-selected", li.getAttribute("data-c") === shown ? "true" : "false"); });
     });

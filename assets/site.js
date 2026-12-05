@@ -196,9 +196,9 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   box.innerHTML =
     '<div class="offer-card">' +
       '<button class="offer-close" type="button" aria-label="Close">&times;</button>' +
-      '<div class="offer-img"><img src="images/cover-sandwich-harbour-4x4.jpg" alt=""><span class="offer-badge">Save up to 62%</span></div>' +
+      '<div class="offer-img"><img src="images/cover-sandwich-harbour-4x4.jpg" alt=""><span class="offer-badge">Save up to 62%</span>' + '<img class="xmas-tree" src="images/xmas-acacia.svg" alt="">' + '</div>' +
       '<div class="offer-body">' +
-        '<p class="offer-tag">Festive season special</p>' +
+        '<p class="offer-tag">Christmas Special: save more!</p>' +
         '<h2 id="offer-title">Self-drive tours to Sandwich Harbour</h2>' +
         '<div class="offer-prices">' +
           '<ul class="offer-tiers">' +
@@ -208,7 +208,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
           '</ul>' +
           '<div class="offer-best"><span class="offer-flag">Best deal</span><span>4 or more vehicles</span><strong>N$1,699</strong><em>per vehicle</em><b class="offer-save">Save 62%</b></div>' +
         '</div>' +
-        '<p class="offer-incl">&#10003; Permits included &nbsp; &#10003; Two-way radios between all vehicles</p>' +
+        '<p class="offer-incl">&#10003; Permits included &nbsp; &#10003; Two-way radio in each car</p>' +
         '<div class="btn-row" style="margin-top:14px"><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp</a>' +
         '<button class="btn btn-outline offer-later" type="button">Maybe later</button></div>' +
       '</div>' +

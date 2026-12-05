@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" width="160" height="150">
+<style>.l{animation:tw 2.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}.b{transform-origin:118px 70px;animation:sw 3s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}@media (prefers-reduced-motion:reduce){.l,.b{animation:none}}</style>
+<g fill="#3b2614">
+<path d="M76 146 C78 120 78 100 72 82 L80 80 C84 96 86 112 86 146 Z"/>
+<path d="M76 92 C66 84 52 74 40 66 L44 62 C56 70 68 78 78 86 Z"/>
+<path d="M82 90 C94 82 106 72 118 64 L114 60 C102 68 92 76 80 84 Z"/>
+<path d="M79 84 L77 50 L82 50 L84 84 Z"/>
+</g>
+<g fill="#4f6b2c">
+<ellipse cx="80" cy="44" rx="62" ry="13"/>
+<ellipse cx="48" cy="54" rx="34" ry="10"/>
+<ellipse cx="114" cy="52" rx="36" ry="10"/>
+<ellipse cx="80" cy="30" rx="40" ry="10"/>
+</g>
+<g fill="#5f7f35"><ellipse cx="70" cy="40" rx="30" ry="6"/><ellipse cx="104" cy="46" rx="20" ry="5"/><ellipse cx="84" cy="27" rx="20" ry="5"/></g>
+<g fill="none" stroke="#2a1d10" stroke-width="1"><path d="M22 48 Q80.0 58.0 138 44" /><path d="M30 60 Q80.0 71.0 130 58" /><path d="M40 34 Q80.0 44.0 120 30" /></g>
+<circle class="l" cx="29.2" cy="49.2" r="3" fill="#ffd65a" style="animation-delay:0.0s"/><circle class="l" cx="43.8" cy="50.9" r="3" fill="#ff5a4a" style="animation-delay:0.37s"/><circle class="l" cx="58.2" cy="51.9" r="3" fill="#7fe07a" style="animation-delay:0.74s"/><circle class="l" cx="72.8" cy="52.2" r="3" fill="#ffd65a" style="animation-delay:1.11s"/><circle class="l" cx="87.2" cy="51.7" r="3" fill="#fff2b0" style="animation-delay:1.48s"/><circle class="l" cx="101.8" cy="50.4" r="3" fill="#ffd65a" style="animation-delay:1.85s"/><circle class="l" cx="116.2" cy="48.4" r="3" fill="#ff5a4a" style="animation-delay:0.02s"/><circle class="l" cx="130.8" cy="45.7" r="3" fill="#7fe07a" style="animation-delay:0.39s"/><circle class="l" cx="37.1" cy="61.4" r="3" fill="#ffd65a" style="animation-delay:0.76s"/><circle class="l" cx="51.4" cy="63.6" r="3" fill="#fff2b0" style="animation-delay:1.13s"/><circle class="l" cx="65.7" cy="64.8" r="3" fill="#ffd65a" style="animation-delay:1.5s"/><circle class="l" cx="80.0" cy="65.0" r="3" fill="#ff5a4a" style="animation-delay:1.87s"/><circle class="l" cx="94.3" cy="64.2" r="3" fill="#7fe07a" style="animation-delay:0.04s"/><circle class="l" cx="108.6" cy="62.5" r="3" fill="#ffd65a" style="animation-delay:0.41s"/><circle class="l" cx="122.9" cy="59.7" r="3" fill="#fff2b0" style="animation-delay:0.78s"/><circle class="l" cx="46.7" cy="35.5" r="3" fill="#ffd65a" style="animation-delay:1.15s"/><circle class="l" cx="60.0" cy="37.5" r="3" fill="#ff5a4a" style="animation-delay:1.52s"/><circle class="l" cx="73.3" cy="38.2" r="3" fill="#7fe07a" style="animation-delay:1.89s"/><circle class="l" cx="86.7" cy="37.5" r="3" fill="#ffd65a" style="animation-delay:0.06s"/><circle class="l" cx="100.0" cy="35.5" r="3" fill="#fff2b0" style="animation-delay:0.43s"/><circle class="l" cx="113.3" cy="32.2" r="3" fill="#ffd65a" style="animation-delay:0.8s"/>
+<g class="b"><line x1="118" y1="58" x2="118" y2="70" stroke="#2a1d10" stroke-width="1.2"/>
+<path d="M118 69 C110 69 108 76 108 84 L106 88 L130 88 L128 84 C128 76 126 69 118 69 Z" fill="#e0a82e" stroke="#9a6a12" stroke-width="1"/>
+<circle cx="118" cy="90" r="3" fill="#9a6a12"/>
+<path d="M112 64 l6 5 l6 -5 l-2 7 l-4 -2 l-4 2 z" fill="#c0392b"/></g>
+<circle cx="80" cy="18" r="5" fill="#ffd65a" class="l"/>
+</svg>

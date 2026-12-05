@@ -988,3 +988,25 @@ body { top: 0 !important; }
 .guide-facts { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .guide-facts li { display: inline-flex; align-items: center; gap: 6px; background: #f3e7d3; color: #3a2a1e; border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
 .guide-facts .ico { --ico-c: #a8752a; font-size: 1rem; }
+/* Christmas Special: acacia tree with fairy lights */
+.xmas-tree { position: absolute; z-index: 2; width: 92px; height: auto; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.offer-img .xmas-tree { top: 6px; left: 8px; }
+.price-card .xmas-tree { top: -58px; left: -18px; width: 96px; }
+.tour-card .card-img .xmas-tree { top: 6px; right: 8px; width: 84px; }
+@media (max-width: 560px) { .offer-img .xmas-tree { width: 74px; } .price-card .xmas-tree { width: 80px; top: -48px; left: -8px; } }
+.xmas-save { display: block; color: #c0392b; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; margin-bottom: 4px; }
+/* Tour groups and price notes */
+.tour-group { margin: 34px 0 14px; scroll-margin-top: 120px; }
+.tour-group-title { margin: 0 0 4px; font-size: 1.4rem; }
+.tour-group-sub { margin: 0; color: var(--earth-soft); font-size: .9rem; }
+.price-incl { display: block; font-size: .78rem; font-weight: 500; color: var(--earth-soft); margin-top: 2px; }
+.combo-note { font-size: .88rem; margin: -4px 0 12px; }
+.offer-img img.xmas-tree, .card-img img.xmas-tree, .price-card img.xmas-tree { height: auto; object-fit: contain; aspect-ratio: 160/150; }
+.offer-img img.xmas-tree { width: 96px; }
+.card-img img.xmas-tree { width: 92px; }
+@media (max-width: 560px) { .offer-img img.xmas-tree { width: 84px; } }
+.offer-img img.xmas-tree { width: 128px; top: 2px; left: 6px; }
+.card-img img.xmas-tree { width: 124px; top: 2px; right: 4px; }
+.price-card img.xmas-tree { width: 124px; top: -82px; left: -20px; }
+@media (max-width: 560px) { .offer-img img.xmas-tree { width: 112px; } .price-card img.xmas-tree { width: 108px; top: -70px; left: -10px; } }
+@media (max-width: 560px) { .promo-grid .price-card { margin-top: 44px; } }
