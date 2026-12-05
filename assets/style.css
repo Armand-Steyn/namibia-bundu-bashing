@@ -984,3 +984,7 @@ body { top: 0 !important; }
   .rv-nav { order: 1; width: 40px; height: 40px; }
   .rv-slide { padding: 18px 16px 14px; }
 }
+/* Guide quick facts (About page) */
+.guide-facts { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-facts li { display: inline-flex; align-items: center; gap: 6px; background: #f3e7d3; color: #3a2a1e; border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
+.guide-facts .ico { --ico-c: #a8752a; font-size: 1rem; }
