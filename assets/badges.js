@@ -11,8 +11,6 @@ window.BB_BADGES = [
     logo: "images/badges/ntb.jpg", link: "https://www.namibiatourism.com.na/" },
   { name: "EHRA Elephant Training", detail: "Jannie Steyn completed EHRA Tour Guide Elephant Training (PEACE Project), June 2019",
     logo: "images/badges/ehra.png", link: "https://www.ehranamibia.org/" },
-  { name: "First Aid Class A", detail: "Jannie Steyn is First Aid Class A certified (EMTSS), valid to June 2027",
-    logo: "images/badges/emtss.jpg", link: "https://www.emtss.com/" },
   { name: "Highly rated on Viator", detail: "Guests have given Jannie's guiding 5-star reviews on Viator, a Tripadvisor company (for freelance tours he guided for other operators)",
     logo: "images/reviews/viator-logo.jpg", link: "index.html#reviews" }
 ];
