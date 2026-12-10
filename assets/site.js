@@ -1,5 +1,5 @@
 /* Send visitors on the old free address to the new domain (preview addresses are left alone) */
-if (location.hostname === "namibia-bundu-bashing.pages.dev") { location.replace("https://namibiabundubashing.com" + location.pathname + location.search + location.hash); }
+if (location.hostname === "namibia-bundu-bashing.pages.dev" || location.hostname === "www.namibiabundubashing.com") { location.replace("https://namibiabundubashing.com" + location.pathname + location.search + location.hash); }
 /* Namibia Bundu Bashing Tours & Safaris cc — small site helpers.
    No outside services are used. */
 
