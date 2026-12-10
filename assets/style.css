@@ -1081,3 +1081,11 @@ form.enquiry .region-picks label { display: flex; align-items: center; gap: 10px
 form.enquiry .region-picks input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--acacia); }
 form.enquiry .region-picks label:has(input:checked) { border-color: var(--acacia); background: #fff; }
 .region-warn { background: #fdecea; color: #8a2a1e; border-radius: 8px; padding: 10px 12px; font-size: .9rem; font-weight: 600; margin: 8px 0 0; }
+/* Popup tree: small accent in the top-right corner of the text area, off the photo */
+.offer-body { position: relative; }
+.offer-body img.xmas-tree.xmas-corner { position: absolute; top: 8px; right: 12px; left: auto; width: 74px; height: auto; aspect-ratio: 160/150; object-fit: contain; }
+.offer-body .offer-tag, .offer-body h2 { padding-right: 78px; }
+@media (max-width: 560px) {
+  .offer-body img.xmas-tree.xmas-corner { width: 60px; top: 4px; right: 8px; }
+  .offer-body .offer-tag, .offer-body h2 { padding-right: 62px; }
+}

@@ -196,8 +196,8 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
   box.innerHTML =
     '<div class="offer-card">' +
       '<button class="offer-close" type="button" aria-label="Close">&times;</button>' +
-      '<div class="offer-img"><img src="images/tours/sandwich-self-drive-convoy.jpg" alt=""><span class="offer-badge">Save up to 62%</span>' + '<img class="xmas-tree" src="images/xmas-acacia-photo.svg" alt="">' + '</div>' +
-      '<div class="offer-body">' +
+      '<div class="offer-img"><img src="images/tours/sandwich-self-drive-convoy.jpg" alt=""><span class="offer-badge">Save up to 62%</span>' + '</div>' +
+      '<div class="offer-body">' + '<img class="xmas-tree xmas-corner" src="images/xmas-acacia-photo.svg" alt="">' +
         '<p class="offer-tag">Christmas Special: save more!</p>' +
         '<h2 id="offer-title">Self-drive tours to Sandwich Harbour</h2>' +
         '<div class="offer-prices">' +
