@@ -211,7 +211,7 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
           '<div class="offer-best"><span class="offer-flag">Best deal</span><span>4 or more vehicles</span><strong>N$1,699</strong><em>per vehicle</em><b class="offer-save">Save 62%</b></div>' +
         '</div>' +
         '<p class="offer-incl">&#10003; Permits included &nbsp; &#10003; Two-way radio in each car</p>' +
-        '<p class="tc-note"><abbr title="Terms and conditions">T&amp;Cs</abbr>: prices apply to SADC citizens.</p>' +
+        '<p class="tc-note"><abbr title="Terms and conditions">T&amp;Cs</abbr>: prices apply to SADC citizens. Other nationalities: ask us for rates.</p>' +
         '<div class="btn-row" style="margin-top:14px"><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp</a>' +
         '<button class="btn btn-outline offer-later" type="button">Maybe later</button></div>' +
       '</div>' +
