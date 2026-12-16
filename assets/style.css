@@ -1089,3 +1089,8 @@ form.enquiry .region-picks label:has(input:checked) { border-color: var(--acacia
   .offer-body img.xmas-tree.xmas-corner { width: 60px; top: 4px; right: 8px; }
   .offer-body .offer-tag, .offer-body h2 { padding-right: 62px; }
 }
+/* T&Cs line on the Christmas special */
+.tc-note { display: block; margin: 6px 0 0; font-size: .74rem; font-weight: 500; font-style: italic; color: var(--earth-soft); }
+.tc-note abbr { text-decoration: none; font-weight: 700; font-style: normal; }
+.price-card .tc-note { color: rgba(255,255,255,.75); }
+.offer-body .tc-note { margin-top: 4px; }
