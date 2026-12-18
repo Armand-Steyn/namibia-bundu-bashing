@@ -412,3 +412,18 @@ document.querySelectorAll("[data-year]").forEach(function (el) {
     }
   });
 })();
+
+/* Cover slider (tour card video + photos) */
+document.querySelectorAll('.cover-slider-wrap').forEach(function (wrap) {
+  var sl = wrap.querySelector('.cover-slider'); if (!sl) return;
+  var slides = sl.querySelectorAll('.cs-slide'), count = wrap.querySelector('.cs-count');
+  function idx() { return Math.round(sl.scrollLeft / sl.clientWidth); }
+  function go(i) { i = (i + slides.length) % slides.length; sl.scrollTo({ left: i * sl.clientWidth, behavior: 'smooth' }); }
+  wrap.querySelector('.cs-prev').addEventListener('click', function () { go(idx() - 1); });
+  wrap.querySelector('.cs-next').addEventListener('click', function () { go(idx() + 1); });
+  var t; sl.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () {
+    var i = idx(); if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+    sl.querySelectorAll('video').forEach(function (v) { if (i !== 0 && !v.paused) v.pause(); });
+  }, 80); });
+  sl.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(idx() + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(idx() - 1); e.preventDefault(); } });
+});
