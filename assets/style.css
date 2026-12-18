@@ -1155,3 +1155,12 @@ html.srch-open, html.srch-open body { overflow: hidden; }
 .cs-prev { left: 8px; } .cs-next { right: 8px; }
 .cs-count { position: absolute; top: 10px; right: 10px; background: rgba(30,18,10,.75); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; pointer-events: none; }
 .cover-slider-wrap .time-need { top: 10px; bottom: auto; }
+
+/* ---------- Background sound button (assets/sound.js) ---------- */
+.nav-btns-row { display: flex; align-items: center; gap: 8px; }
+.snd-btn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: none; border: 2px solid var(--earth); border-radius: 8px; padding: 6px 7px; font: inherit; color: var(--earth); cursor: pointer; line-height: 1; }
+.snd-btn:hover, .snd-btn:focus-visible { border-color: var(--dune); color: var(--dune-dark); }
+.snd-btn svg { display: block; }
+.snd-btn.is-off { color: var(--earth-soft); border-color: var(--earth-soft); }
+@media (min-width: 1081px) { .nav-btns-row { flex-direction: column; gap: 6px; } .snd-btn { padding: 5px 8px; } .snd-btn svg { width: 18px; height: 18px; } }
+@media (max-width: 560px) { .nav-btns-row { gap: 6px; } .snd-btn { padding: 6px 6px; } }
