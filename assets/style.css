@@ -1094,13 +1094,14 @@ form.enquiry .region-picks label:has(input:checked) { border-color: var(--acacia
 .tc-note abbr { text-decoration: none; font-weight: 700; font-style: normal; }
 .price-card .tc-note { color: rgba(255,255,255,.75); }
 .offer-body .tc-note { margin-top: 4px; }
-/* Tour video (Damaraland reel) */
-.tour-video { margin: 10px 0 14px; }
-.tour-video video { width: 100%; height: auto; display: block; border-radius: 10px; background: #111; aspect-ratio: 480/368; }
-.tour-video-cap { font-size: .85rem; opacity: .8; margin: 6px 0 0; }
-/* Tour photo swipe gallery */
-.tour-gallery { margin: 0 0 14px; }
-.tour-gallery-strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-.tour-gallery-strip a { flex: 0 0 85%; scroll-snap-align: start; }
-.tour-gallery-strip img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; display: block; }
-@media (min-width: 860px) { .tour-gallery-strip a { flex-basis: 60%; } }
+/* Cover slider: video + photos in a tour card's cover (Damaraland) */
+.cover-slider-wrap { position: relative; }
+.cover-slider { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cover-slider::-webkit-scrollbar { display: none; }
+.cs-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; background: #1e120a; }
+.tour-card .cover-slider .cs-slide img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: auto; }
+.cs-video video { width: 100%; height: 100%; object-fit: contain; display: block; background: #1e120a; }
+.cs-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(30,18,10,.6); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; }
+.cs-prev { left: 8px; } .cs-next { right: 8px; }
+.cs-count { position: absolute; top: 10px; right: 10px; background: rgba(30,18,10,.75); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; pointer-events: none; }
+.cover-slider-wrap .time-need { top: 10px; bottom: auto; }
