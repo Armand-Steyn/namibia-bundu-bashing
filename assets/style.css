@@ -1098,3 +1098,9 @@ form.enquiry .region-picks label:has(input:checked) { border-color: var(--acacia
 .tour-video { margin: 10px 0 14px; }
 .tour-video video { width: 100%; height: auto; display: block; border-radius: 10px; background: #111; aspect-ratio: 480/368; }
 .tour-video-cap { font-size: .85rem; opacity: .8; margin: 6px 0 0; }
+/* Tour photo swipe gallery */
+.tour-gallery { margin: 0 0 14px; }
+.tour-gallery-strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.tour-gallery-strip a { flex: 0 0 85%; scroll-snap-align: start; }
+.tour-gallery-strip img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; display: block; }
+@media (min-width: 860px) { .tour-gallery-strip a { flex-basis: 60%; } }
