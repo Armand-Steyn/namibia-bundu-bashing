@@ -1210,3 +1210,12 @@ html.srch-open, html.srch-open body { overflow: hidden; }
   .site-header .pick-stack .cur-pick { display: inline-flex; width: auto; padding: 0; margin: 0; }
   .site-header .brand-name { font-size: .98rem; }
 }
+/* Google reviews (loaded by assets/reviews.js from /api/google-reviews) */
+.rv-summary { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; font-size: 1rem; }
+.rv-summary .g-logo { width: 20px; height: 20px; }
+.rv-summary strong { font-size: 1.15rem; }
+.rv-summary .rv-sum-stars { display: inline-block; font-size: 1.05rem; }
+.rv-summary a { color: inherit; }
+.rv-g { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #3c4043; }
+.rv-g .g-logo { width: 22px; height: 22px; }
+.rv-more { margin: 10px 0 0; font-size: .85rem; }
