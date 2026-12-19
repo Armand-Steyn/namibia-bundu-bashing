@@ -258,6 +258,15 @@
     var btns = el("div", "nav-btns");
     nav.insertBefore(btns, toggle);
     btns.appendChild(sb); btns.appendChild(toggle);
+    /* Laptops/desktops: a "Search your tour here" box above "Namibia Live Cams" in the menu. */
+    var cams = nav.querySelector(".menu-cams");
+    if (cams) {
+      var hb = el("button", "srch-hdrbox"); hb.type = "button";
+      hb.setAttribute("aria-label", "Search your tour here");
+      hb.innerHTML = '<span class="srch-hdrbox-t">Search your tour here</span>' + ICON;
+      hb.addEventListener("click", function () { openDlg(); });
+      cams.appendChild(hb);
+    }
   }
 
   /* ---- Search box on the page itself (home page: <div data-tour-search>) ---- */

@@ -1164,3 +1164,19 @@ html.srch-open, html.srch-open body { overflow: hidden; }
 .snd-btn.is-off { color: var(--earth-soft); border-color: var(--earth-soft); }
 @media (min-width: 1081px) { .nav-btns-row { flex-direction: column; gap: 6px; } .snd-btn { padding: 5px 8px; } .snd-btn svg { width: 18px; height: 18px; } }
 @media (max-width: 560px) { .nav-btns-row { gap: 6px; } .snd-btn { padding: 6px 6px; } }
+/* Desktop header uses the full screen width, so the menu, search and sound buttons never run off the right edge */
+@media (min-width: 1081px) { .site-header > .wrap { max-width: 1600px; } }
+@media (min-width: 1081px) and (max-width: 1320px) { .site-header .wx-chip { display: none; } }
+/* "Search your tour here" box above Namibia Live Cams (laptops/desktops only; phones keep the magnifier button) */
+.srch-hdrbox { display: none; }
+@media (min-width: 1081px) {
+  .site-header .nav { align-items: flex-end; }
+  .site-header .brand, .site-header .pick-stack, .site-header .wx-chip { align-self: center; }
+  .site-header .menu { padding-top: 46px; }
+  .menu-cams { position: relative; }
+  .srch-hdrbox { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 250px; padding: 7px 10px 7px 14px; background: var(--white); border: 2px solid var(--earth-soft); border-radius: 999px; font: inherit; font-size: .9rem; color: var(--earth-soft); cursor: text; text-align: left; box-shadow: inset 0 1px 3px rgba(59,42,30,.12); }
+  .srch-hdrbox:hover, .srch-hdrbox:focus-visible { border-color: var(--dune); color: var(--earth); }
+  .srch-hdrbox svg { flex-shrink: 0; color: var(--earth); }
+  .nav-btns .srch-btn { display: none; }
+  .nav-btns { align-self: center; }
+}

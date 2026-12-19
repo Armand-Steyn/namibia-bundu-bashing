@@ -7,7 +7,7 @@
    then. The speaker button in the header mutes it, and the choice is remembered on every page.
    Change VOLUME to make it louder/softer (0 to 1). */
 (function () {
-  var SRC = "audio/bush-music.mp3?v=2", VOLUME = 0.4, FADE = 1.5;
+  var SRC = "audio/bush-music.mp3?v=3", VOLUME = 0.55, FADE = 0.8;
   var KEY = "bb-sound-muted", POS = "bb-sound-pos";
   var AC = window.AudioContext || window.webkitAudioContext;
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -102,12 +102,12 @@
   }
   if (!muted) {
     EVTS.forEach(function (n) { document.addEventListener(n, first, true); });
-    /* If the visitor was already listening on the previous page, carry straight on where it was
-       (Chrome usually allows this once they have tapped on the site; otherwise it waits for a tap). */
-    var was = null; try { was = sessionStorage.getItem(POS); } catch (e) {}
-    if (was !== null && !noAuto) {
+    /* Try to start straight away. Browsers allow this only on sites the visitor has used before
+       (Chrome remembers this); otherwise it starts at their first tap or click. */
+    if (!noAuto) {
       setup();
-      if (!ctx || ctx.state === "running") first();
+      if (ctx) ctx.resume().then(function () { if (ctx.state === "running") play(); }).catch(function () {});
+      else play();
     }
   }
 
