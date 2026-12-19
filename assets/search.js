@@ -258,6 +258,12 @@
     var btns = el("div", "nav-btns");
     nav.insertBefore(btns, toggle);
     btns.appendChild(sb); btns.appendChild(toggle);
+    /* Phones: a full-width "Search your tour here" box on the second header row. */
+    var mb = el("button", "srch-mbox"); mb.type = "button";
+    mb.setAttribute("aria-label", "Search your tour here");
+    mb.innerHTML = ICON + '<span>Search your tour here</span>';
+    mb.addEventListener("click", function () { openDlg(); });
+    nav.appendChild(mb);
     /* Laptops/desktops: a "Search your tour here" box above "Namibia Live Cams" in the menu. */
     var cams = nav.querySelector(".menu-cams");
     if (cams) {
