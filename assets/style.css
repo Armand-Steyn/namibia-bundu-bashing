@@ -1214,3 +1214,4 @@ html.srch-open, html.srch-open body { overflow: hidden; }
 .rv-rec { margin: 0 0 8px; font-weight: 600; color: #1877F2; font-size: .95rem; }
 .rv-fb { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #1877F2; }
 .rv-fb svg { width: 24px; height: 24px; display: block; }
+.rv-google { color: #3c4043; }
